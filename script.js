@@ -160,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
 async function traerProductosDesdeNube() {
     try {
         if (!supabase) throw new Error("Servidor no inicializado");
-        const { data, error } = await supabase.from('productos').select('*').order('id', { ascending: true });
+        const { data, error } = await supabase.from('productos').select('*') .order('id', { ascending: false });
         if (error) throw error;
         productos = data || [];
     } catch (err) {
