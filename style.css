@@ -4008,3 +4008,50 @@ body.light-mode .thumbnails-slider-wrapper, .detail-info-side {
 .product-card-media-wrapper {
     position: relative;
 }
+
+/* ==========================================
+   PROMOCIÓN GENERAL -10% ZEN & ZEN
+========================================== */
+
+.product-card-media-wrapper {
+    position: relative;
+}
+
+.discount-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 5;
+    background: linear-gradient(135deg, #8b5cf6, #00cbd4);
+    color: #ffffff;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+
+.product-price-container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.product-price-old {
+    color: #999;
+    font-size: 13px;
+    text-decoration: line-through;
+    opacity: 0.8;
+}
+
+.product-price-container .product-price {
+    margin: 0;
+}
+
+.product-price-discount {
+    color: #00d4c8 !important;
+    font-weight: 800;
+}
