@@ -13,7 +13,24 @@ let tipoAuthActual = 'login';
 let indiceSlideActual = 0;
 let categoriaActual = 'Todos';
 let subcategoriaActual = 'Todos';
+// ==========================================
+// DESCUENTO GENERAL ZEN & ZEN
+// ==========================================
+const PORCENTAJE_DESCUENTO = 10;
 
+function tieneDescuento(producto) {
+    return Number(producto.stock) > 0;
+}
+
+function obtenerPrecioConDescuento(producto) {
+    const precioOriginal = Number(producto.precio) || 0;
+
+    if (!tieneDescuento(producto)) {
+        return precioOriginal;
+    }
+
+    return Math.round(precioOriginal * (1 - PORCENTAJE_DESCUENTO / 100));
+}
 // Inicialización del cliente de base de datos (UNA SOLA DECLARACIÓN)
 // CORREGIDO: No usamos "let" ni "const". Asignamos el cliente directo al objeto global existente.
 if (window.supabase && window.supabase.createClient) {
@@ -238,9 +255,16 @@ if (parseInt(p.stock) === 0) {
 
         // INYECTAMOS TU ESTRUCTURA PREMIUM UTILIZANDO 'imagenPortada'
         card.innerHTML += `
-            <div class="product-card-media-wrapper">
-             ${cartelStock}
-                <img src="${imagenPortada}" loading="lazy">
+<div class="product-card-media-wrapper">
+    ${cartelStock}
+
+    ${
+        tieneDescuento(p)
+        ? '<span class="discount-badge">-10%</span>'
+        : ''
+    }
+
+    <img src="${imagenPortada}" loading="lazy">
                 
                 <!-- Botón de Favorito con tu estilo .btn-favorito -->
                 <button class="btn-favorito ${claseActivo}" 
@@ -251,9 +275,27 @@ if (parseInt(p.stock) === 0) {
                     </svg>
                 </button>
             </div>
-            <div class="product-info">
-                <h3 class="product-title">${p.titulo}</h3>
-                <p class="product-price">$${Number(p.precio).toLocaleString('es-AR')}</p>
+<div class="product-info">
+    <h3 class="product-title">${p.titulo}</h3>
+
+    <div class="product-price-container">
+        ${
+            tieneDescuento(p)
+            ? `
+                <span class="product-price-old">
+                    $${Number(p.precio).toLocaleString('es-AR')}
+                </span>
+                <p class="product-price product-price-discount">
+                    $${obtenerPrecioConDescuento(p).toLocaleString('es-AR')}
+                </p>
+            `
+            : `
+                <p class="product-price">
+                    $${Number(p.precio).toLocaleString('es-AR')}
+                </p>
+            `
+        }
+    </div>
                 <div class="product-tags-footer">
                     <span class="tag-condition">${p.condicion}</span>
                 </div>
