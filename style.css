@@ -4051,10 +4051,7 @@ body.light-mode .thumbnails-slider-wrapper, .detail-info-side {
     margin: 0;
 }
 
-.product-price-discount {
-    color: #00d4c8 !important;
-    font-weight: 800;
-}
+
 /* Precio con descuento en el detalle */
 .discount-badge-detail {
     display: inline-block;
