@@ -4055,3 +4055,31 @@ body.light-mode .thumbnails-slider-wrapper, .detail-info-side {
     color: #00d4c8 !important;
     font-weight: 800;
 }
+/* Precio con descuento en el detalle */
+.discount-badge-detail {
+    display: inline-block;
+    background: linear-gradient(135deg, #8b5cf6, #00cbd4);
+    color: white;
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+/* Precios dentro del carrito */
+.cart-item-price-container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.cart-item-price-container .product-price-old {
+    font-size: 12px;
+}
+
+.cart-item-price-container .cart-item-main-price {
+    margin: 0;
+}
