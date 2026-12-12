@@ -1003,7 +1003,21 @@ function abrirDetalleProducto(id) {
     document.getElementById('detail-category').textContent = p.subcategoria;
     document.getElementById('detail-condition').textContent = p.condicion;
     document.getElementById('detail-escala').textContent = `Escala ${p.escala || '1:64'}`;
-    document.getElementById('detail-price').textContent = `$${p.precio}`;
+    const precioDetalle = document.getElementById('detail-price');
+
+if (tieneDescuento(p)) {
+    precioDetalle.innerHTML = `
+        <span class="product-price-old">
+            $${Number(p.precio).toLocaleString('es-AR')}
+        </span>
+        <span class="product-price-discount">
+            $${obtenerPrecioConDescuento(p).toLocaleString('es-AR')}
+        </span>
+        <span class="discount-badge-detail">-10%</span>
+    `;
+} else {
+    precioDetalle.textContent = `$${Number(p.precio).toLocaleString('es-AR')}`;
+}
    document.getElementById('detail-desc').innerText = p.descripcion || "Sin descripción adicional.";
     
     const stockSpan = document.getElementById('detail-stock');
@@ -1193,7 +1207,7 @@ function actualizarCarritoUI() {
 
     // Recorremos el carrito inyectando la nueva estructura profesional, limpia y elástica
     carrito.forEach((item, index) => {
-        total += item.precio;
+        total += obtenerPrecioConDescuento(item);
 
         // ==========================================================
         // CORRECCIÓN MULTI-FOTO: Extraemos solo la primera imagen para el carrito
@@ -1213,7 +1227,24 @@ function actualizarCarritoUI() {
                 <!-- 2. Información del Artículo (Arreglado el montado de textos) -->
                 <div class="cart-item-details">
                     <h4 class="cart-item-main-title">${item.titulo}</h4>
-                    <p class="cart-item-main-price">$${Number(item.precio).toLocaleString('es-AR')}</p>
+                    <div class="cart-item-price-container">
+    ${
+        tieneDescuento(item)
+        ? `
+            <span class="product-price-old">
+                $${Number(item.precio).toLocaleString('es-AR')}
+            </span>
+            <p class="cart-item-main-price product-price-discount">
+                $${obtenerPrecioConDescuento(item).toLocaleString('es-AR')}
+            </p>
+        `
+        : `
+            <p class="cart-item-main-price">
+                $${Number(item.precio).toLocaleString('es-AR')}
+            </p>
+        `
+    }
+</div>
                 </div>
                 
                 <!-- 3. Botón de Eliminar (Mantenemos tu tacho de Basura SVG nativo) -->
@@ -1244,10 +1275,9 @@ function actualizarCarritoUI() {
 function calcularTotalPedido() {
     // 1. Calcular subtotal de los Funkos
     let subtotal = 0;
-    carrito.forEach(producto => {
-        let precioLimpio = parseFloat(producto.precio || producto.price || 0);
-        subtotal += precioLimpio;
-    });
+carrito.forEach(producto => {
+    subtotal += obtenerPrecioConDescuento(producto);
+});
 
     const selector = document.getElementById('metodo-entrega-select');
     const infoTexto = document.getElementById('shipping-info-text');
