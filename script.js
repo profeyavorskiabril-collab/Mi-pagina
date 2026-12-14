@@ -169,7 +169,24 @@ async function traerProductosDesdeNube() {
     }
     renderizarProductos();
 }
+// ==========================================
+// CÁLCULO DE DESCUENTOS
+// ==========================================
+function tieneDescuento(producto) {
+    const porcentaje = Number(producto.descuento) || 0;
+    const stock = Number(producto.stock);
 
+    return stock > 0 && porcentaje > 0 && porcentaje <= 100;
+}
+
+function obtenerPrecioConDescuento(producto) {
+    const precioOriginal = Number(producto.precio) || 0;
+
+    if (!tieneDescuento(producto)) return precioOriginal;
+
+    const porcentaje = Number(producto.descuento);
+    return Math.round(precioOriginal * (1 - porcentaje / 100));
+}
 function renderizarProductos() {
     const grid = document.getElementById('products-grid');
     if (!grid) return;
@@ -181,11 +198,11 @@ function renderizarProductos() {
         const cumpleSub = (subcategoriaActual === 'Todos' || p.subcategoria.toLowerCase() === subcategoriaActual.toLowerCase());
         return cumpleCat && cumpleSub;
     });
-filtrados.sort((a, b) => {
-    if (parseInt(a.stock) === -1) return 1;
-    if (parseInt(b.stock) === -1) return -1;
-    return 0;
-});
+    filtrados.sort((a, b) => {
+        if (parseInt(a.stock) === -1) return 1;
+        if (parseInt(b.stock) === -1) return -1;
+        return 0;
+    });
     const spinnerTienda = document.getElementById('tienda-cargando');
 
     if (filtrados.length === 0) {
@@ -218,13 +235,24 @@ filtrados.sort((a, b) => {
         const card = document.createElement('div');
         card.classList.add('product-card');
         card.onclick = () => abrirDetalleProducto(p.id);
-        
-let cartelStock = '';
+                
+        let cartelStock = '';
 
-if (parseInt(p.stock) === 0) {
-    cartelStock = `<div class="reservado-badge">🔒 RESERVADO</div>`;
-} else if (parseInt(p.stock) === -1) {
-    cartelStock = `<div class="agotado-badge">⊘ AGOTADO</div>`;
+        if (parseInt(p.stock) === 0) {
+            cartelStock = `<div class="reservado-badge">🔒 RESERVADO</div>`;
+        } else if (parseInt(p.stock) === -1) {
+            cartelStock = `<div class="agotado-badge">⊘ AGOTADO</div>`;
+        }
+
+let cartelDescuento = '';
+
+if (tieneDescuento(p)) {
+    cartelDescuento = `
+        <div class="descuento-badge">
+            <i class="fas fa-tag"></i>
+            -${Number(p.descuento)}% OFF
+        </div>
+    `;
 }
 
         // Lógica inteligente de verificación de favoritos
@@ -238,9 +266,10 @@ if (parseInt(p.stock) === 0) {
 
         // INYECTAMOS TU ESTRUCTURA PREMIUM UTILIZANDO 'imagenPortada'
         card.innerHTML += `
-            <div class="product-card-media-wrapper">
-             ${cartelStock}
-                <img src="${imagenPortada}" loading="lazy">
+<div class="product-card-media-wrapper">
+    ${cartelStock}
+    ${cartelDescuento}
+    <img src="${imagenPortada}" loading="lazy">
                 
                 <!-- Botón de Favorito con tu estilo .btn-favorito -->
                 <button class="btn-favorito ${claseActivo}" 
@@ -251,16 +280,37 @@ if (parseInt(p.stock) === 0) {
                     </svg>
                 </button>
             </div>
-            <div class="product-info">
-                <h3 class="product-title">${p.titulo}</h3>
-                <p class="product-price">$${Number(p.precio).toLocaleString('es-AR')}</p>
-                <div class="product-tags-footer">
-                    <span class="tag-condition">${p.condicion}</span>
-                </div>
-            </div>`;
+
+
+<div class="product-info">
+    <div class="product-tags-footer">
+        <span class="tag-condition">${p.condicion}</span>
+    </div>
+    <h3 class="product-title">${p.titulo}</h3>
+
+
+
+    ${tieneDescuento(p) ? `
+        <div class="precio-con-descuento" style="display: block !important;">
+            <span style="display: block !important; color: #999; font-size: 13px; text-decoration: line-through;">
+                $${Number(p.precio).toLocaleString('es-AR')}
+            </span>
+            <p class="product-price">
+                $${obtenerPrecioConDescuento(p).toLocaleString('es-AR')}
+            </p>
+        </div>
+    ` : `
+        <p class="product-price">
+            $${Number(p.precio).toLocaleString('es-AR')}
+        </p>
+    `}
+
+</div>`;
             
-        grid.appendChild(card);
-    });
+grid.appendChild(card);
+});
+
+
     if (spinnerTienda) {
         spinnerTienda.style.display = 'none';
     }
@@ -961,7 +1011,43 @@ function abrirDetalleProducto(id) {
     document.getElementById('detail-category').textContent = p.subcategoria;
     document.getElementById('detail-condition').textContent = p.condicion;
     document.getElementById('detail-escala').textContent = `Escala ${p.escala || '1:64'}`;
-    document.getElementById('detail-price').textContent = `$${p.precio}`;
+    const precioDetalle = document.getElementById('detail-price');
+
+if (tieneDescuento(p)) {
+    precioDetalle.innerHTML = `
+        <div style="margin-bottom: 8px;">
+            <span style="
+                display: inline-block;
+                background: #193D2B;
+                color: #A5FFA8;
+                border: 1.5px solid #7CFF83;
+                border-radius: 8px;
+                padding: 6px 12px;
+                font-size: 14px;
+                font-weight: 800;
+                box-shadow: 0 0 8px rgba(124, 255, 131, 0.25);
+            ">
+                <i class="fas fa-tag"></i> -${Number(p.descuento)}% OFF
+            </span>
+        </div>
+
+        <span style="
+            display: block;
+            color: #999;
+            font-size: 15px;
+            text-decoration: line-through;
+            margin-bottom: 4px;
+        ">
+            $${Number(p.precio).toLocaleString('es-AR')}
+        </span>
+
+        <span style="display: block;">
+            $${obtenerPrecioConDescuento(p).toLocaleString('es-AR')}
+        </span>
+    `;
+} else {
+    precioDetalle.textContent = `$${Number(p.precio).toLocaleString('es-AR')}`;
+}
    document.getElementById('detail-desc').innerText = p.descripcion || "Sin descripción adicional.";
     
     const stockSpan = document.getElementById('detail-stock');
@@ -1151,7 +1237,7 @@ function actualizarCarritoUI() {
 
     // Recorremos el carrito inyectando la nueva estructura profesional, limpia y elástica
     carrito.forEach((item, index) => {
-        total += item.precio;
+        total += obtenerPrecioConDescuento(item);
 
         // ==========================================================
         // CORRECCIÓN MULTI-FOTO: Extraemos solo la primera imagen para el carrito
@@ -1171,7 +1257,40 @@ function actualizarCarritoUI() {
                 <!-- 2. Información del Artículo (Arreglado el montado de textos) -->
                 <div class="cart-item-details">
                     <h4 class="cart-item-main-title">${item.titulo}</h4>
-                    <p class="cart-item-main-price">$${Number(item.precio).toLocaleString('es-AR')}</p>
+                    ${tieneDescuento(item) ? `
+    <div style="margin-top: 5px;">
+        <span style="
+            display: inline-block;
+            background: #193D2B;
+            color: #A5FFA8;
+            border: 1.5px solid #7CFF83;
+            border-radius: 7px;
+            padding: 4px 9px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        ">
+            <i class="fas fa-tag"></i> -${Number(item.descuento)}% OFF
+        </span>
+
+        <span style="
+            display: block;
+            color: #999;
+            font-size: 13px;
+            text-decoration: line-through;
+        ">
+            $${Number(item.precio).toLocaleString('es-AR')}
+        </span>
+
+        <p class="cart-item-main-price">
+            $${obtenerPrecioConDescuento(item).toLocaleString('es-AR')}
+        </p>
+    </div>
+` : `
+    <p class="cart-item-main-price">
+        $${Number(item.precio).toLocaleString('es-AR')}
+    </p>
+`}
                 </div>
                 
                 <!-- 3. Botón de Eliminar (Mantenemos tu tacho de Basura SVG nativo) -->
@@ -1201,12 +1320,11 @@ function actualizarCarritoUI() {
 // ==========================================================
 function calcularTotalPedido() {
     // 1. Calcular subtotal de los Funkos
-    let subtotal = 0;
-    carrito.forEach(producto => {
-        let precioLimpio = parseFloat(producto.precio || producto.price || 0);
-        subtotal += precioLimpio;
-    });
-
+let subtotal = 0;
+carrito.forEach(producto => {
+    let precioFinal = obtenerPrecioConDescuento(producto);
+    subtotal += precioFinal;
+});
     const selector = document.getElementById('metodo-entrega-select');
     const infoTexto = document.getElementById('shipping-info-text');
     let costoEnvio = 0;
@@ -1226,7 +1344,7 @@ function calcularTotalPedido() {
             if (selector.value === 'envio') {
                 if (infoTexto) infoTexto.style.display = "block";
                 infoTexto.style.color= "grey";
-                    mensajeEnvio = 'Podras elegir el envio a domicilio o sucursal';
+                    mensajeEnvio = 'Podras elegir el envio a domicilio o sucursal una vez enviado el pedido';
             /*    if (cp >= 1000 && cp <= 1499) {
                     costoEnvio = 3200; // Capital Federal (CABA)
                     mensajeEnvio = `📍 Envío Local detectado (CABA - CP: ${cp}).`;
@@ -1352,11 +1470,12 @@ async function finalizarOrdenWhatsApp() {
 
             try {
                 // 1. Simplificamos el carrito para enviarlo limpio en formato JSON a tu tabla
-                const listaProductosSimplificada = carrito.map(item => ({
-                    titulo: item.titulo,
-                    precio: item.precio
-                }));
-
+const listaProductosSimplificada = carrito.map(item => ({
+    titulo: item.titulo,
+    precio_original: Number(item.precio),
+    descuento: tieneDescuento(item) ? Number(item.descuento) : 0,
+    precio_final: obtenerPrecioConDescuento(item)
+}));
                 // Limpiamos los símbolos de moneda para enviar el total como número puro
                 const totalNumerico = parseFloat(
                     totalFinalTexto
@@ -1392,7 +1511,7 @@ async function finalizarOrdenWhatsApp() {
             }
 
             // 4. Armado final del cuerpo del mensaje incluyendo el ID obtenido
-            let mensaje = `👑 *ORDEN - ZEN & ZEN (Pedido #${idPedidoGenerado})* 👑\n\n`;
+            let mensaje = `👑 *ORDEN - ZEN & ZEN * 👑\n\n`;
             mensaje += `📧 *Comprador:* ${usuarioActivo.email}\n`;
             mensaje += `💳 *Pago:* ${metodoPago}\n`;
             mensaje += `📦 *Entrega:* ${metodoEntregaFinal}\n`;
@@ -1405,10 +1524,18 @@ async function finalizarOrdenWhatsApp() {
                 mensaje += `📮 *Código Postal:* ${usuarioActivo.cp}\n`;
             }
             
-            mensaje += `\n📦 *Artículos solicitados:*\n`;
-            for (const item of carrito) {
-                mensaje += `• ${item.titulo} -> *$${item.precio}*\n`;
-            }
+mensaje += `\n📦 *Artículos solicitados:*\n`;
+
+for (const item of carrito) {
+    if (tieneDescuento(item)) {
+        mensaje += `• ${item.titulo}\n`;
+        mensaje += `   Precio original: ~$${Number(item.precio).toLocaleString('es-AR')}~\n`;
+        mensaje += `   🏷️ Descuento: ${Number(item.descuento)}% OFF\n`;
+        mensaje += `   *Precio final: $${obtenerPrecioConDescuento(item).toLocaleString('es-AR')}*\n`;
+    } else {
+        mensaje += `• ${item.titulo} -> *$${Number(item.precio).toLocaleString('es-AR')}*\n`;
+    }
+}
 
             mensaje += `\n-------------------------\n`;
             mensaje += `💰 *Subtotal:* ${subtotalTexto}\n`;
