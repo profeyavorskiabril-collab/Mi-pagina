@@ -1013,41 +1013,27 @@ function abrirDetalleProducto(id) {
     document.getElementById('detail-escala').textContent = `Escala ${p.escala || '1:64'}`;
     const precioDetalle = document.getElementById('detail-price');
 
+
 if (tieneDescuento(p)) {
     precioDetalle.innerHTML = `
-        <div style="margin-bottom: 8px;">
-            <span style="
-                display: inline-block;
-                background: #193D2B;
-                color: #A5FFA8;
-                border: 1.5px solid #7CFF83;
-                border-radius: 8px;
-                padding: 6px 12px;
-                font-size: 14px;
-                font-weight: 800;
-                box-shadow: 0 0 8px rgba(124, 255, 131, 0.25);
-            ">
+        <div class="detail-discount-label">
+            <span class="detail-discount-badge">
                 <i class="fas fa-tag"></i> -${Number(p.descuento)}% OFF
             </span>
         </div>
 
-        <span style="
-            display: block;
-            color: #999;
-            font-size: 15px;
-            text-decoration: line-through;
-            margin-bottom: 4px;
-        ">
+        <span class="detail-original-price">
             $${Number(p.precio).toLocaleString('es-AR')}
         </span>
 
-        <span style="display: block;">
+        <span class="detail-final-price">
             $${obtenerPrecioConDescuento(p).toLocaleString('es-AR')}
         </span>
     `;
 } else {
     precioDetalle.textContent = `$${Number(p.precio).toLocaleString('es-AR')}`;
 }
+
    document.getElementById('detail-desc').innerText = p.descripcion || "Sin descripción adicional.";
     
     const stockSpan = document.getElementById('detail-stock');
@@ -1258,20 +1244,10 @@ function actualizarCarritoUI() {
                 <div class="cart-item-details">
                     <h4 class="cart-item-main-title">${item.titulo}</h4>
                     ${tieneDescuento(item) ? `
-    <div style="margin-top: 5px;">
-        <span style="
-            display: inline-block;
-            background: #193D2B;
-            color: #A5FFA8;
-            border: 1.5px solid #7CFF83;
-            border-radius: 7px;
-            padding: 4px 9px;
-            font-size: 12px;
-            font-weight: 800;
-            margin-bottom: 6px;
-        ">
-            <i class="fas fa-tag"></i> -${Number(item.descuento)}% OFF
-        </span>
+    <div class="cart-discount-prices">
+<span class="cart-discount-badge">
+    <i class="fas fa-tag"></i> -${Number(item.descuento)}% OFF
+</span>
 
         <span style="
             display: block;

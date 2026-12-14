@@ -18,7 +18,7 @@
     <link rel="icon" type="image/png" href="icon.png">
      
 <!-- En el <head> para el CSS -->
-<link rel="stylesheet" href="style.css?v=1.0.7">  
+<link rel="stylesheet" href="style.css?v=1.0.8">  
 
 
     <!-- CONEXIÓN REAL A SUPABASE DESDE EL NAVEGADOR -->
@@ -330,6 +330,23 @@
                 <input type="file" id="prod-video" accept="video/mp4,video/webm">
                 <small style="color: #888; display: block; margin-top: 4px;">Selecciona un archivo de video de tu computadora o celular para guardarlo en el catálogo.</small>
             </div>
+
+<div class="form-group">
+    <label for="prod-weight">Peso del producto (gramos):</label>
+    <input
+        type="number"
+        id="prod-weight"
+        min="1"
+        step="1"
+        placeholder="Ej. 350"
+        required
+    >
+    <small>
+        Ingresá el peso del artículo con su caja original, si corresponde.
+        No incluyas la caja exterior del envío.
+    </small>
+</div>
+
             <div class="form-group">
                 <label>Detalles / Historia / Certificación:</label>
                 <textarea id="prod-desc" rows="4" placeholder="Describe el estado de la caja, accesorios o procedencia..." required></textarea>
@@ -474,10 +491,39 @@
                     <label class="entrega-tag-subtitulo" style="font-size: 12px; color: var(--color-violeta, #7d26cd); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; display: block; margin: 0;">Entrega:</label>
                     
                     <div style="position: relative; width: 100%;">
-                        <select id="metodo-entrega-select" onchange="calcularTotalPedido()" style="width: 100%; padding: 12px 40px 12px 15px; border: 2px solid #cbd5e1; background: #ffffff; color: #1e293b; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; outline: none; -webkit-appearance: none; -moz-appearance: none; appearance: none; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-                            <option value="retiro_puente">🏃‍♂️ Punto de Retiro (A coordinar)</option>
-                            <option value="envio">🚚 Envío a Domicilio: Correo Argentino</option>
+                        
+                        <select id="metodo-entrega-select" onchange="calcularTotalPedido()" style="width: 100%; padding: 12px 40px 12px 15px; border: 2px solid #cbd5e1; background: #ffffff; color: #1e293b; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; outline: none; appearance: none;">
+                            <option value="retiro">🏃‍♂️ Punto de Retiro (A coordinar)</option>
+                            <option value="envio">🚚 Correo Argentino</option>
                         </select>
+
+
+<div id="correo-modalidad-container" style="display: none; margin-top: 12px;">
+    <label for="correo-modalidad" style="display: block; margin-bottom: 8px; font-weight: 600;">
+        ¿Cómo querés recibir tu pedido?
+    </label>
+
+    <select id="correo-modalidad" style="width: 100%; padding: 12px; border: 2px solid #cbd5e1; background: #ffffff; color: #1e293b; border-radius: 8px; font-size: 14px;">
+        <option value="domicilio">🏠 Envío a domicilio</option>
+        <option value="sucursal">📍 Retiro en sucursal</option>
+    </select>
+
+    <!-- Selector de sucursal -->
+    <div id="correo-sucursal-container" style="display: none; margin-top: 15px;">
+        <label for="correo-sucursal" style="display: block; margin-bottom: 8px; font-weight: 600;">
+            Elegí la sucursal donde querés retirar tu pedido
+        </label>
+
+        <select id="correo-sucursal" style="width: 100%; padding: 12px; border: 2px solid #cbd5e1; background: #ffffff; color: #1e293b; border-radius: 8px; font-size: 14px;">
+            <option value="">Esperando conexión con Correo Argentino...</option>
+        </select>
+
+        <p style="font-size: 12px; color: #64748b; margin-top: 7px;">
+            Las sucursales disponibles se cargarán según tu código postal.
+        </p>
+    </div>
+</div>
+
                         <div class="select-chevron-container" style="position: absolute; top: 50%; right: 14px; transform: translateY(-50%); pointer-events: none; display: flex; align-items: center;">
                             <svg class="select-arrow-vector" xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#444444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin='round'>
                                 <polyline points="6 9 12 15 18 9"></polyline>
@@ -602,24 +648,54 @@
 <!-- ========COnFRIRMa COMPRA==================================================
      ❓ CARTEL PREMIUM DE CONFIRMACIÓN DE COMPRA (MODAL CORREGIDO)
      ========================================================== -->
-<div id="modal-confirmar-compra" class="confirm-modal-overlay-zen hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(7, 3, 16, 0.6); backdrop-filter: blur(4px); z-index: 9999; display: flex; align-items: center; justify-content: center;">
-    <div class="modal-confirm-card" style="background: var(--bg-tarjetas); border: 1px solid var(--borde-tarjeta); padding: 30px; border-radius: 12px; max-width: 400px; width: calc(100% - 40px); text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.3);">
-        <div style="font-size: 40px; margin-bottom: 15px;">              <svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="#000000" class="shopping-cart-solid">
-                  <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
-                </svg></div>
-        <h3 style="color: var(--texto-principal); font-size: 20px; margin-bottom: 10px; font-weight: 700;">¿Confirmar tu Pedido?</h3>
-        <p style="color: var(--texto-secundario); font-size: 14px; margin-bottom: 25px; line-height: 1.5;">¿Querés enviar la orden de compra definitiva a nuestro WhatsApp? <br>⚠️ Se vaciara el carrito</p>
-        
+
+<div id="modal-confirmar-compra" class="confirm-modal-overlay-zen hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(7, 3, 16, 0.6); backdrop-filter: blur(4px); z-index: 9999; display: flex; align-items: center; justify-content: center; overflow-y: auto; padding: 20px 0;">
+
+    <div class="modal-confirm-card" style="background: var(--bg-tarjetas); border: 1px solid var(--borde-tarjeta); padding: 30px; border-radius: 12px; max-width: 400px; width: calc(100% - 40px); text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.3); margin: auto;">
+
+        <div style="font-size: 40px; margin-bottom: 15px;">🛍️</div>
+
+        <h3 style="color: var(--texto-principal); font-size: 20px; margin-bottom: 10px; font-weight: 700;">
+            ¿Confirmar tu pedido?
+        </h3>
+
+        <p style="color: var(--texto-secundario); font-size: 14px; margin-bottom: 20px; line-height: 1.5;">
+            ¡Ya casi terminamos! ¿Cómo preferís que nos comuniquemos con vos para coordinar tu compra?
+        </p>
+
+        <div style="text-align: left; margin-bottom: 20px;">
+
+            <label style="display: flex; align-items: center; gap: 10px; padding: 13px; border: 1px solid var(--borde-tarjeta); border-radius: 8px; margin-bottom: 10px; cursor: pointer;">
+                <input type="radio" name="preferencia-contacto" value="whatsapp" checked>
+                <span style="color: var(--texto-principal); font-size: 14px;">💬 WhatsApp</span>
+            </label>
+
+            <label style="display: flex; align-items: center; gap: 10px; padding: 13px; border: 1px solid var(--borde-tarjeta); border-radius: 8px; cursor: pointer;">
+                <input type="radio" name="preferencia-contacto" value="email">
+                <span style="color: var(--texto-principal); font-size: 14px;">📧 Correo electrónico</span>
+            </label>
+
+        </div>
+
+        <p style="color: var(--texto-secundario); font-size: 12px; margin-bottom: 22px; line-height: 1.5;">
+            📩 Recibiremos tu pedido por email. Una vez confirmado, se vaciará tu carrito.
+        </p>
+
         <div style="display: flex; gap: 12px; justify-content: center;">
-            <button id="btn-cancelar-pedido" style="background: #e2e8f0; color: #1e293b; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s;">
+
+            <button id="btn-cancelar-pedido" style="background: #e2e8f0; color: #1e293b; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; cursor: pointer;">
                 Cancelar
             </button>
-            <button id="btn-aceptar-pedido" style="background: var(--color-violeta); color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; box-shadow: 0 4px 12px rgba(125, 38, 205, 0.2);">
-                Aceptar
+
+            <button id="btn-aceptar-pedido" style="background: var(--color-violeta); color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(125, 38, 205, 0.2);">
+                Confirmar compra
             </button>
+
         </div>
+
     </div>
 </div>
+
 
 
 <!-- SECCIÓN DE DETALLE DE PRODUCTO (PANTALLA COMPLETA INTEGRADA) -->
@@ -685,10 +761,7 @@
             <p id="detail-price" class="detail-price" style="font-size: 1.8rem; color: var(--color-oro); font-weight: bold; margin-bottom: 20px;"></p>
             
             <!-- FICHA TÉCNICA -->
-            <div class="ficha-tecnica">
-                <h3>Ficha de Colección</h3>
-                <div class="ficha-row"><strong>Disponibilidad:</strong> <span id="detail-stock"></span></div>
-            </div>
+
             <div class="detail-actions" style="margin-top: 30px;">
                 <button id="btn-detail-add" class="btn-submit" style="width: 100%; padding: 15px; font-size: 1.1rem; font-weight: bold;">Añadir al carrito</button>
             </div>
@@ -794,5 +867,21 @@
     <span class="lightbox-close">&times;</span>
     <img id="lightbox-img" class="lightbox-content" src="" alt="Ampliación premium">
 </div>
+
+<!-- BOTÓN FLOTANTE DE WHATSAPP -->
+
+<a
+    href="https://wa.me/5491133930697?text=Hola%21%20Estoy%20interesado%2Fa%20en%20comprar%20un%20producto%20de%20Zen%20%26%20Zen."
+    class="whatsapp-flotante"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp"
+    title="¡Hablemos por WhatsApp!"
+>
+    <svg viewBox="0 0 32 32" width="34" height="34" fill="currentColor" aria-hidden="true">
+        <path d="M16.02 3C8.85 3 3.02 8.82 3.02 15.99c0 2.29.6 4.53 1.74 6.51L3 29l6.68-1.74a12.96 12.96 0 0 0 6.34 1.65h.01C23.2 28.91 29 23.1 29 15.94 29 8.79 23.18 3 16.02 3zm0 23.72h-.01a10.8 10.8 0 0 1-5.5-1.51l-.39-.23-3.96 1.04 1.06-3.86-.25-.4a10.76 10.76 0 0 1-1.66-5.77C5.31 9.94 10.11 5.15 16.02 5.15c2.88 0 5.59 1.12 7.63 3.16a10.7 10.7 0 0 1 3.17 7.63c0 5.91-4.81 10.78-10.8 10.78zm5.91-8.07c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.6-.95-.84-1.59-1.88-1.78-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.57-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.68s1.16 3.11 1.32 3.33c.16.21 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.62-.38z"/>
+    </svg>
+</a>
+
 </body>
 </html>

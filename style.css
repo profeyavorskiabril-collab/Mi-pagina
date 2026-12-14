@@ -4073,3 +4073,539 @@ body.light-mode .thumbnails-slider-wrapper, .detail-info-side {
 .product-info > .product-price {
     order: 3;
 }
+/* ===== DESCUENTOS EN MODO CLARO ===== */
+
+body.light-mode .precio-con-descuento {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+body.light-mode .precio-con-descuento .precio-original {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+body.light-mode .precio-con-descuento .product-price {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #6d28d9 !important;
+    padding: 0 !important;
+}
+
+/* Precio normal, sin descuento */
+body.light-mode .product-info > .product-price {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+/* Carrito - precios sin recuadros en modo claro */
+body.light-mode .cart-discount-prices,
+body.light-mode .cart-discount-prices span,
+body.light-mode .cart-discount-prices p {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+body.light-mode .cart-item-main-price {
+    color: #6d28d9 !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    padding: 0 !important;
+}
+/* Etiqueta de descuento del carrito */
+body.light-mode .cart-discount-badge {
+    display: inline-block;
+    background: #193D2B !important;
+    color: #A5FFA8 !important;
+    border: 1.5px solid #7CFF83 !important;
+    border-radius: 7px;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+/* Precio final del carrito */
+body.light-mode .cart-discount-prices .cart-item-main-price {
+    color: #6d28d9 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* =====================================================
+   ZEN & ZEN - REDISEÑO DEL MODO CLARO
+   Solo afecta cuando body tiene light-mode
+   ===================================================== */
+
+body.light-mode {
+    --bg-principal: #f5f3fa;
+    --bg-tarjetas: #ffffff;
+    --texto-principal: #252039;
+    --texto-secundario: #716b80;
+    --borde-tarjeta: #ebe6f3;
+}
+
+/* TARJETAS DEL CATÁLOGO */
+body.light-mode .product-card,
+body.light-mode .fav-card {
+    background: #ffffff !important;
+    border: 1px solid #ebe6f3 !important;
+    box-shadow: 0 5px 18px rgba(55, 35, 90, 0.07) !important;
+}
+
+body.light-mode .product-info {
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+body.light-mode .product-title {
+    color: #29223b !important;
+}
+
+body.light-mode .product-info .precio-con-descuento,
+body.light-mode .product-info .precio-original,
+body.light-mode .product-info .product-price {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+body.light-mode .precio-original {
+    color: #9691a1 !important;
+    font-size: 13px !important;
+    text-decoration: line-through !important;
+}
+
+body.light-mode .precio-con-descuento .product-price,
+body.light-mode .product-info > .product-price {
+    color: #7028c7 !important;
+    font-size: 21px !important;
+    font-weight: 800 !important;
+    padding: 0 !important;
+    margin: 2px 0 !important;
+}
+
+/* ETIQUETA VERDE DE DESCUENTO */
+body.light-mode .descuento-badge {
+    background: #e4f8e9 !important;
+    color: #176b35 !important;
+    border: 1px solid #8bd6a0 !important;
+    box-shadow: 0 2px 8px rgba(22, 107, 53, 0.12) !important;
+}
+
+/* DETALLE DEL PRODUCTO */
+body.light-mode #detail-price {
+    color: #7028c7 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #detail-price span {
+    background: transparent;
+}
+
+/* CARRITO: FILAS */
+body.light-mode .cart-custom-item-row {
+    background: #ffffff !important;
+    border: 1px solid #ebe6f3 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 12px rgba(55, 35, 90, 0.05) !important;
+}
+
+body.light-mode .cart-item-details,
+body.light-mode .cart-discount-prices {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+body.light-mode .cart-item-main-title {
+    color: #29223b !important;
+}
+
+body.light-mode .cart-discount-prices span:not(.cart-discount-badge) {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* ETIQUETA DE DESCUENTO DEL CARRITO */
+body.light-mode .cart-discount-badge {
+    display: inline-block !important;
+    background: #e4f8e9 !important;
+    color: #176b35 !important;
+    border: 1px solid #8bd6a0 !important;
+    border-radius: 7px !important;
+    padding: 5px 10px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+}
+
+/* PRECIO FINAL DEL CARRITO */
+body.light-mode .cart-item-main-price {
+    color: #7028c7 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    padding: 0 !important;
+    margin: 2px 0 !important;
+}
+/* MODO CLARO - LIMPIAR RECUADROS DEL DETALLE */
+body.light-mode #view-detalle div:has(> span),
+body.light-mode #view-detalle div:has(> p),
+body.light-mode #view-detalle #detail-price,
+body.light-mode #view-detalle #detail-price * {
+    box-shadow: none !important;
+}
+
+body.light-mode #view-detalle #detail-price {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    padding-left: 0 !important;
+}
+
+/* ZEN & ZEN - TARJETAS DE PRODUCTOS DEL CARRITO */
+/* Sólo afecta la lista de productos en modo claro */
+
+body.light-mode #seccion-carrito-items .cart-custom-item-row {
+    background: #ffffff !important;
+    border: 1px solid #e9e1f2 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 3px 12px rgba(55, 35, 90, 0.06) !important;
+    padding: 14px !important;
+    margin-bottom: 12px !important;
+}
+
+/* Imagen del producto */
+body.light-mode #seccion-carrito-items .cart-item-media {
+    background: #f8f5fc !important;
+    border: 1px solid #eee7f5 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
+
+/* Nombre */
+body.light-mode #seccion-carrito-items .cart-item-main-title {
+    color: #302541 !important;
+    font-weight: 750 !important;
+}
+
+/* Contenedor de información: sin recuadros internos */
+body.light-mode #seccion-carrito-items .cart-item-details,
+body.light-mode #seccion-carrito-items .cart-discount-prices {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Precio original */
+body.light-mode #seccion-carrito-items .cart-discount-prices span:not(.cart-discount-badge) {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #9992a5 !important;
+}
+
+/* Etiqueta de descuento */
+body.light-mode #seccion-carrito-items .cart-discount-badge {
+    background: #e5f8eb !important;
+    color: #176b35 !important;
+    border: 1px solid #9cdbad !important;
+    border-radius: 7px !important;
+    padding: 4px 9px !important;
+    font-weight: 800 !important;
+}
+
+/* Precio final */
+body.light-mode #seccion-carrito-items .cart-item-main-price {
+    color: #7028c7 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+}
+
+/* Botón eliminar */
+body.light-mode #seccion-carrito-items .cart-item-del-btn {
+    border-radius: 8px !important;
+}
+
+/* NOMBRE DEL PRODUCTO: SIN RECUADRO GRIS */
+body.light-mode #seccion-carrito-items .cart-item-main-title {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    color: #302541 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+}
+
+/* ETIQUETA DE DESCUENTO: VERDE NEÓN ELEGANTE */
+body.light-mode #seccion-carrito-items .cart-discount-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    width: fit-content !important;
+    background: linear-gradient(135deg, #eaffef, #d4f8df) !important;
+    color: #16713a !important;
+    border: 1px solid #63c987 !important;
+    border-radius: 7px !important;
+    padding: 5px 10px !important;
+    font-size: 12px !important;
+    font-weight: 850 !important;
+    box-shadow: 0 0 8px rgba(45, 190, 95, 0.16) !important;
+}
+/* ETIQUETA VERDE DE DESCUENTO EN EL CARRITO */
+body.light-mode #seccion-carrito-items .cart-discount-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: fit-content !important;
+    background: linear-gradient(135deg, #eaffef, #c9f7d5) !important;
+    color: #176b35 !important;
+    border: 1.5px solid #55c77b !important;
+    border-radius: 7px !important;
+    padding: 5px 10px !important;
+    font-size: 12px !important;
+    font-weight: 850 !important;
+    margin-bottom: 7px !important;
+    box-shadow: 0 0 9px rgba(45, 190, 95, 0.20) !important;
+}
+
+/* ETIQUETA DE DESCUENTO - TAMAÑO COMPACTO */
+#seccion-carrito-items .cart-discount-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    width: fit-content !important;
+    max-width: max-content !important;
+    padding: 3px 8px !important;
+    margin: 3px 0 6px !important;
+    border-radius: 6px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+}
+
+/* MODO OSCURO */
+body:not(.light-mode) #seccion-carrito-items .cart-discount-badge {
+    background: #193D2B !important;
+    color: #A5FFA8 !important;
+    border: 1px solid #7CFF83 !important;
+}
+
+/* MODO CLARO */
+body.light-mode #seccion-carrito-items .cart-discount-badge {
+    background: #eaffef !important;
+    color: #176b35 !important;
+    border: 1px solid #55c77b !important;
+}
+
+/* ==========================================
+   ZEN & ZEN - DETALLE DE PRODUCTO
+   MODO CLARO
+   ========================================== */
+
+/* Precio: eliminar cajas y líneas */
+body.light-mode #detail-price {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    color: #7028c7 !important;
+    margin-bottom: 24px !important;
+}
+
+/* Contenedor de la etiqueta */
+body.light-mode #detail-price .detail-discount-label {
+    display: block !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 0 9px !important;
+}
+
+/* Descuento verde */
+.detail-discount-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: fit-content !important;
+    background: #193D2B !important;
+    color: #A5FFA8 !important;
+    border: 1px solid #7CFF83 !important;
+    border-radius: 7px !important;
+    padding: 5px 10px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+}
+
+body.light-mode #detail-price .detail-discount-badge {
+    background: #e8f9ed !important;
+    color: #176b35 !important;
+    border: 1px solid #65c987 !important;
+    box-shadow: 0 2px 8px rgba(45, 190, 95, .12) !important;
+}
+
+/* Precio original tachado */
+body.light-mode #detail-price .detail-original-price {
+    display: block !important;
+    color: #9992a5 !important;
+    font-size: 14px !important;
+    text-decoration: line-through !important;
+    margin-bottom: 2px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Precio final */
+body.light-mode #detail-price .detail-final-price {
+    display: block !important;
+    color: #7028c7 !important;
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Precio cuando no hay descuento */
+body.light-mode #detail-price:not(:has(.detail-final-price)) {
+    color: #7028c7 !important;
+}
+
+/* Evitar el recuadro gris que generaba el selector general */
+body.light-mode #detail-price > div {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* Ficha de colección */
+body.light-mode .ficha-tecnica {
+    background: #ffffff !important;
+    border: 1px solid #e9e1f2 !important;
+    border-radius: 12px !important;
+    padding: 17px !important;
+    box-shadow: 0 3px 12px rgba(55, 35, 90, .04) !important;
+}
+
+/* Título de ficha */
+body.light-mode .ficha-tecnica h3 {
+    color: #7028c7 !important;
+    font-weight: 800 !important;
+}
+
+/* Disponibilidad: sin caja interior */
+body.light-mode .ficha-row {
+    background: transparent !important;
+    border: none !important;
+    border-top: 1px solid #f0ebf5 !important;
+    color: #514960 !important;
+    padding: 12px 0 2px !important;
+}
+
+body.light-mode .ficha-row strong {
+    color: #352b45 !important;
+}
+
+body.light-mode #detail-stock {
+    color: #23834b !important;
+}
+
+/* DETALLE DE PRODUCTO - PRECIOS EN MODO OSCURO */
+
+/* Precio original tachado en gris */
+body:not(.light-mode) #detail-price .detail-original-price {
+    display: block !important;
+    color: #999999 !important;
+    font-size: 14px !important;
+    text-decoration: line-through !important;
+    margin-bottom: 3px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Precio final destacado */
+body:not(.light-mode) #detail-price .detail-final-price {
+    display: block !important;
+    color: #b98aff !important;
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Etiqueta verde original */
+body:not(.light-mode) #detail-price .detail-discount-badge {
+    background: #193D2B !important;
+    color: #A5FFA8 !important;
+    border: 1px solid #7CFF83 !important;
+}
+
+
+
+
+
+/* BOTÓN FLOTANTE WHATSAPP */
+.whatsapp-flotante {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 58px;
+    height: 58px;
+    background: #25D366;
+    color: #ffffff !important;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    text-decoration: none !important;
+    box-shadow: 0 4px 18px rgba(37, 211, 102, 0.35);
+    z-index: 9999;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.whatsapp-flotante:hover {
+    transform: scale(1.10);
+    box-shadow: 0 6px 24px rgba(37, 211, 102, 0.50);
+    color: #ffffff !important;
+}
+
+/* Ajuste para celulares */
+@media (max-width: 600px) {
+    .whatsapp-flotante {
+        width: 54px;
+        height: 54px;
+        right: 16px;
+        bottom: 18px;
+        font-size: 29px;
+    }
+}
