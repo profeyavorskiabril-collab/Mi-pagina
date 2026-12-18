@@ -1,4 +1,6 @@
 
+import nodemailer from "nodemailer";
+
 export default async function handler(req, res) {
     if (req.method !== "POST") {
         return res.status(405).json({
@@ -6,14 +8,13 @@ export default async function handler(req, res) {
         });
     }
 
-    const API_KEY = process.env.RESEND_API_KEY;
+    const GMAIL_USER = process.env.GMAIL_USER;
+    const GMAIL_APP_PASSWORD = process.env.GMAIL_APP_PASSWORD;
     const EMAIL_DESTINO = process.env.PEDIDOS_EMAIL;
-    const EMAIL_REMITENTE =
-        process.env.RESEND_FROM_EMAIL || "Zen & Zen <onboarding@resend.dev>";
 
-    if (!API_KEY || !EMAIL_DESTINO) {
+    if (!GMAIL_USER || !GMAIL_APP_PASSWORD || !EMAIL_DESTINO) {
         return res.status(500).json({
-            error: "Falta configurar el envío de correo en Vercel."
+            error: "Falta configurar Gmail en Vercel."
         });
     }
 
@@ -31,6 +32,14 @@ export default async function handler(req, res) {
     }
 
     try {
+        const transporter = nodemailer.createTransport({
+            service: "gmail",
+            auth: {
+                user: GMAIL_USER,
+                pass: GMAIL_APP_PASSWORD.replace(/\s/g, "")
+            }
+        });
+
         const productosTexto = pedido.productos.map(item =>
             `- ${item.titulo}: $${Number(item.precio_final).toLocaleString("es-AR")}`
         ).join("\n");
@@ -62,29 +71,12 @@ Envío: ${pedido.envio || "No informado"}
 TOTAL: ${pedido.total || "No informado"}
         `;
 
-        const respuesta = await fetch("https://api.resend.com/emails", {
-            method: "POST",
-            headers: {
-                "Authorization": `Bearer ${API_KEY}`,
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                from: EMAIL_REMITENTE,
-                to: [EMAIL_DESTINO],
-                subject: `Nuevo pedido Zen & Zen ${pedido.id ? "#" + pedido.id : ""}`,
-                text: contenido
-            })
+        await transporter.sendMail({
+            from: `"Zen & Zen Coleccionismo" <${GMAIL_USER}>`,
+            to: EMAIL_DESTINO,
+            subject: `Nuevo pedido Zen & Zen ${pedido.id ? "#" + pedido.id : ""}`,
+            text: contenido
         });
-
-        const resultado = await respuesta.json();
-
-        if (!respuesta.ok) {
-            console.error("Error de Resend:", resultado);
-
-            return res.status(502).json({
-                error: "No se pudo enviar el correo del pedido."
-            });
-        }
 
         return res.status(200).json({
             success: true,
@@ -95,7 +87,7 @@ TOTAL: ${pedido.total || "No informado"}
         console.error("Error enviando pedido:", error);
 
         return res.status(500).json({
-            error: "Error interno al enviar el pedido."
+            error: "No se pudo enviar el correo del pedido."
         });
     }
 }
