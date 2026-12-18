@@ -1406,7 +1406,7 @@ async function finalizarOrdenWhatsApp() {
     // PROCESAMIENTO DE LA ORDEN
     // ==========================================================
     const metodoPago = document.getElementById('checkout-metodo-pago')?.value || "A coordinar";
-    const miNumeroReal = "5491125417546"; 
+    const miNumeroReal = "5491133930697"; 
     const infoTexto = document.getElementById('shipping-info-text')?.textContent || "";
 
     // Estructuramos el método de entrega de forma inteligente para el mensaje
