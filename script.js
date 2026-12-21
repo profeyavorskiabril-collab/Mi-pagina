@@ -2189,7 +2189,12 @@ const listaNombresHtml = productos.map(p => {
     ).split(',')[0].trim();
 
     const cantidad = Number(p.cantidad || 1);
-    const precio = Number(p.precio_final ?? p.precio_original ?? 0);
+    const precio = Number(
+    p.precio_final ??
+    p.precio ??
+    p.precio_original ??
+    0
+);
 
     return `
         <li style="
