@@ -1374,7 +1374,7 @@ carrito.forEach(producto => {
     }
 }
 
-async function finalizarOrdenWhatsApp() {
+async function finalizarOrden() {
     if (!usuarioActivo) { alert("Iniciá sesión para continuar."); abrirModalAuth(); return; }
     if (carrito.length === 0) { alert("Tu carrito está vacío."); return; }
 
@@ -1406,7 +1406,7 @@ async function finalizarOrdenWhatsApp() {
     // PROCESAMIENTO DE LA ORDEN
     // ==========================================================
     const metodoPago = document.getElementById('checkout-metodo-pago')?.value || "A coordinar";
-    const miNumeroReal = "5491125417546"; 
+   
     const infoTexto = document.getElementById('shipping-info-text')?.textContent || "";
 
     // Estructuramos el método de entrega de forma inteligente para el mensaje
@@ -1439,7 +1439,7 @@ async function finalizarOrdenWhatsApp() {
             modalConfirmar.classList.add('hidden');
 
             if (typeof mostrarAlertaZen === 'function') {
-                mostrarAlertaZen("¡Procesando tu pedido! Abriendo WhatsApp...", "success");
+               mostrarAlertaZen("¡Estamos procesando tu pedido!", "success");
             }
 
             let idPedidoGenerado = "S/N";
@@ -1487,7 +1487,7 @@ listaProductosSimplificada = carrito.map(item => ({
             }
 
             // 4. Armado final del cuerpo del mensaje incluyendo el ID obtenido
-            let mensaje = `👑 *ORDEN - ZEN & ZEN * 👑\n\n`;
+     /*      let mensaje = `👑 *ORDEN - ZEN & ZEN * 👑\n\n`;
             mensaje += `📧 *Comprador:* ${usuarioActivo.email}\n`;
             mensaje += `💳 *Pago:* ${metodoPago}\n`;
             mensaje += `📦 *Entrega:* ${metodoEntregaFinal}\n`;
@@ -1516,7 +1516,7 @@ for (const item of carrito) {
             mensaje += `\n-------------------------\n`;
             mensaje += `💰 *Subtotal:* ${subtotalTexto}\n`;
             mensaje += `🚚 *Costo Envío:* ${envioTexto}\n`;
-            mensaje += `💵 *TOTAL NETO:* *${totalFinalTexto}*\n`;
+            mensaje += `💵 *TOTAL NETO:* *${totalFinalTexto}*\n`;*/
 // 5. ENVÍO DEL PEDIDO POR EMAIL
 const pedidoEmail = {
     id: idPedidoGenerado,
@@ -1542,12 +1542,13 @@ const emailEnviado = await enviarPedidoPorEmail(pedidoEmail);
 
 if (!emailEnviado) {
     console.error("No se pudo enviar el pedido por email.");
-    alert("No se pudo enviar el pedido por correo. Tu pedido puede estar registrado en la tienda.");
+    alert("No pudimos enviar el pedido por correo. Tu carrito se conservará. El pedido puede estar registrado; contactanos antes de volver a confirmarlo.");
+    return;
 }
             // 5. Redirección oficial y limpieza absoluta del Carrito Local
-            const linkFinal = "https://api.whatsapp.com/send?phone=" + miNumeroReal + "&text=" + encodeURIComponent(mensaje);
+          //  const linkFinal = "https://api.whatsapp.com/send?phone=" + miNumeroReal + "&text=" + encodeURIComponent(mensaje);
 
-            window.open(linkFinal, '_blank');
+            //window.open(linkFinal, '_blank');
             carrito = []; 
             localStorage.removeItem('zen_carrito'); 
             if (typeof actualizarCarritoUI === 'function') actualizarCarritoUI(); 
