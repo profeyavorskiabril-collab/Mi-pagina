@@ -453,8 +453,28 @@ function mostrarSeccion(seccion) {
     const carritoSeccion = document.getElementById('view-carrito');
     const modoGuardado = localStorage.getItem("zen_theme");
     const esClaro = modoGuardado === "light";
-    if (seccion === 'carrito') {
-        actualizarCarritoUI();
+if (seccion === 'carrito') {
+    actualizarCarritoUI();
+
+    // Verificamos precios, descuentos y stock al abrir el carrito
+    sincronizarCarritoConNube().then(resultado => {
+        if (!resultado.ok) {
+            alert("No pudimos verificar los productos en este momento. Revisá tu conexión e intentá nuevamente.");
+            return;
+        }
+
+        if (resultado.cambios) {
+            let mensaje = "Actualizamos tu carrito porque hubo cambios.";
+
+            if (resultado.eliminados && resultado.eliminados.length > 0) {
+                mensaje += "\n\nProductos que ya no están disponibles:\n- " +
+                    resultado.eliminados.join("\n- ");
+            }
+
+            mensaje += "\n\nRevisá los precios y el total antes de continuar.";
+            alert(mensaje);
+        }
+    });
         
         // Sincronizamos las clases del contenedor según el tema activo sin romper el body
         if (carritoSeccion) {
@@ -1205,6 +1225,75 @@ function cerrarModalDetail() {
 // CONTROL INTERACTIVO DEL CARRITO DE COMPRAS
 // ==========================================================
 
+// ==========================================================
+// SINCRONIZAR CARRITO CON LOS PRODUCTOS ACTUALES DE SUPABASE
+// ==========================================================
+async function sincronizarCarritoConNube() {
+    if (!carrito.length) return { ok: true, cambios: false };
+
+    try {
+        const ids = carrito.map(item => item.id);
+
+        const { data, error } = await window.supabase
+            .from('productos')
+            .select('*')
+            .in('id', ids);
+
+        if (error) throw error;
+
+        const productosActuales = data || [];
+        let huboCambios = false;
+        let productosEliminados = [];
+
+        const carritoActualizado = [];
+
+        carrito.forEach(itemAnterior => {
+            const actual = productosActuales.find(
+                p => String(p.id) === String(itemAnterior.id)
+            );
+
+            // Si el producto ya no existe o no tiene stock disponible
+            if (!actual || Number(actual.stock) <= 0) {
+                productosEliminados.push(itemAnterior.titulo);
+                huboCambios = true;
+                return;
+            }
+
+            // Comparamos precio y descuento
+            const precioCambio =
+                Number(itemAnterior.precio) !== Number(actual.precio);
+
+            const descuentoCambio =
+                Number(itemAnterior.descuento || 0) !== Number(actual.descuento || 0);
+
+            if (precioCambio || descuentoCambio) {
+                huboCambios = true;
+            }
+
+            // Conservamos los datos actuales de Supabase
+            carritoActualizado.push(actual);
+        });
+
+        carrito = carritoActualizado;
+
+        // Actualizamos el almacenamiento del navegador
+        localStorage.setItem('zen_carrito', JSON.stringify(carrito));
+
+        // Actualizamos los importes y la presentación
+        actualizarCarritoUI();
+
+        return {
+            ok: true,
+            cambios: huboCambios,
+            eliminados: productosEliminados
+        };
+
+    } catch (error) {
+        console.error("Error al sincronizar el carrito:", error);
+        return { ok: false, cambios: false };
+    }
+}
+
 function quitarDelCarrito(index) { 
     carrito.splice(index, 1); 
     actualizarCarritoUI(); 
@@ -1381,6 +1470,32 @@ async function finalizarOrden() {
     if (!usuarioActivo) { alert("Iniciá sesión para continuar."); abrirModalAuth(); return; }
     if (carrito.length === 0) { alert("Tu carrito está vacío."); return; }
 
+    // VERIFICACIÓN DE PRECIOS, DESCUENTOS Y STOCK ANTES DE COMPRAR
+    const verificacion = await sincronizarCarritoConNube();
+
+    if (!verificacion.ok) {
+        alert("No pudimos verificar los productos con el servidor. Por seguridad, no podemos continuar con la compra. Intentá nuevamente.");
+        return;
+    }
+
+    if (verificacion.cambios) {
+        let mensaje = "Encontramos cambios en tu carrito y lo actualizamos.";
+
+        if (verificacion.eliminados && verificacion.eliminados.length > 0) {
+            mensaje += "\n\nProductos que ya no están disponibles:\n- " +
+                verificacion.eliminados.join("\n- ");
+        }
+
+        mensaje += "\n\nRevisá nuevamente los precios y el total antes de confirmar tu compra.";
+        alert(mensaje);
+        return;
+    }
+
+    if (carrito.length === 0) {
+        alert("Tu carrito quedó vacío porque los productos ya no están disponibles.");
+        return;
+    }
+
     const selectorEntrega = document.getElementById('metodo-entrega-select');
     const valorEntrega = selectorEntrega ? selectorEntrega.value : "retiro_estacion";
     
@@ -1438,12 +1553,36 @@ async function finalizarOrden() {
             modalConfirmar.classList.add('hidden');
         };
 
-        btnAceptar.onclick = async () => {
-            modalConfirmar.classList.add('hidden');
+btnAceptar.onclick = async () => {
+    modalConfirmar.classList.add('hidden');
 
-            if (typeof mostrarAlertaZen === 'function') {
-               mostrarAlertaZen("¡Estamos procesando tu pedido!", "success");
-            }
+    // ÚLTIMA VERIFICACIÓN ANTES DE REGISTRAR EL PEDIDO
+    const verificacionFinal = await sincronizarCarritoConNube();
+
+    if (!verificacionFinal.ok) {
+        alert("No pudimos verificar los productos con el servidor. Por seguridad, el pedido no fue enviado. Intentá nuevamente.");
+        mostrarSeccion('carrito');
+        return;
+    }
+
+    if (verificacionFinal.cambios || carrito.length === 0) {
+        let mensaje = "Hubo cambios en tu carrito desde que comenzaste la compra.";
+
+        if (verificacionFinal.eliminados && verificacionFinal.eliminados.length > 0) {
+            mensaje += "\n\nProductos que ya no están disponibles:\n- " +
+                verificacionFinal.eliminados.join("\n- ");
+        }
+
+        mensaje += "\n\nRevisá tu carrito y volvé a confirmar el pedido.";
+        alert(mensaje);
+        mostrarSeccion('carrito');
+        return;
+    }
+
+    if (typeof mostrarAlertaZen === 'function') {
+       mostrarAlertaZen("¡Estamos procesando tu pedido!", "success");
+    }
+
 
             let idPedidoGenerado = "S/N";
             let listaProductosSimplificada = [];
