@@ -40,9 +40,20 @@ export default async function handler(req, res) {
             }
         });
 
-        const productosTexto = pedido.productos.map(item =>
-            `- ${item.titulo}: $${Number(item.precio_final).toLocaleString("es-AR")}`
-        ).join("\n");
+const productosTexto = pedido.productos.map(item => {
+    const precioFinal = Number(item.precio_final).toLocaleString("es-AR");
+
+    if (Number(item.descuento) > 0) {
+        const precioOriginal = Number(item.precio_original).toLocaleString("es-AR");
+
+        return `- ${item.titulo}
+  Precio original: $${precioOriginal}
+  Descuento: ${item.descuento}% OFF
+  Precio final: $${precioFinal}`;
+    }
+
+    return `- ${item.titulo}: $${precioFinal}`;
+}).join("\n\n");
 
         const contenido = `
 NUEVO PEDIDO - ZEN & ZEN
