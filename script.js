@@ -2493,7 +2493,19 @@ const cantidadProductos = productos.reduce(
                 </button>
 </div>
             `;
+const btnDetalles = tarjeta.querySelector('.btn-ver-detalles-pedido');
 
+if (btnDetalles) {
+    btnDetalles.onclick = () => {
+        const detalles = tarjeta.querySelector('.pedido-detalles');
+        const estaAbierto = detalles.style.display === 'block';
+
+        detalles.style.display = estaAbierto ? 'none' : 'block';
+        btnDetalles.textContent = estaAbierto
+            ? 'Ver detalles ↓'
+            : 'Ocultar detalles ↑';
+    };
+}
             container.appendChild(tarjeta);
         });
 
