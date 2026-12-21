@@ -1406,7 +1406,7 @@ async function finalizarOrdenWhatsApp() {
     // PROCESAMIENTO DE LA ORDEN
     // ==========================================================
     const metodoPago = document.getElementById('checkout-metodo-pago')?.value || "A coordinar";
-    const miNumeroReal = "5491133930697"; 
+    const miNumeroReal = "5491125417546"; 
     const infoTexto = document.getElementById('shipping-info-text')?.textContent || "";
 
     // Estructuramos el método de entrega de forma inteligente para el mensaje
@@ -1443,10 +1443,10 @@ async function finalizarOrdenWhatsApp() {
             }
 
             let idPedidoGenerado = "S/N";
-
+            let listaProductosSimplificada = [];
             try {
                 // 1. Simplificamos el carrito para enviarlo limpio en formato JSON a tu tabla
-const listaProductosSimplificada = carrito.map(item => ({
+listaProductosSimplificada = carrito.map(item => ({
     titulo: item.titulo,
     precio_original: Number(item.precio),
     descuento: tieneDescuento(item) ? Number(item.descuento) : 0,
@@ -1517,7 +1517,33 @@ for (const item of carrito) {
             mensaje += `💰 *Subtotal:* ${subtotalTexto}\n`;
             mensaje += `🚚 *Costo Envío:* ${envioTexto}\n`;
             mensaje += `💵 *TOTAL NETO:* *${totalFinalTexto}*\n`;
+// 5. ENVÍO DEL PEDIDO POR EMAIL
+const pedidoEmail = {
+    id: idPedidoGenerado,
+    cliente_email: usuarioActivo.email,
+    nombre: usuarioActivo.nombre || "",
+    telefono: usuarioActivo.telefono || "",
+    preferencia_contacto: document.querySelector(
+        'input[name="preferencia-contacto"]:checked'
+    )?.value || "A coordinar",
+    productos: listaProductosSimplificada,
+    entrega: metodoEntregaFinal,
+    direccion: valorEntrega === 'envio'
+        ? usuarioActivo.direccion : "",
+    cp: valorEntrega === 'envio'
+        ? usuarioActivo.cp : "",
+    pago: metodoPago,
+    subtotal: subtotalTexto,
+    envio: envioTexto,
+    total: totalFinalTexto
+};
 
+const emailEnviado = await enviarPedidoPorEmail(pedidoEmail);
+
+if (!emailEnviado) {
+    console.error("No se pudo enviar el pedido por email.");
+    alert("No se pudo enviar el pedido por correo. Tu pedido puede estar registrado en la tienda.");
+}
             // 5. Redirección oficial y limpieza absoluta del Carrito Local
             const linkFinal = "https://api.whatsapp.com/send?phone=" + miNumeroReal + "&text=" + encodeURIComponent(mensaje);
 
@@ -1533,7 +1559,32 @@ for (const item of carrito) {
         };
     }
 }
+async function enviarPedidoPorEmail(pedido) {
+    try {
+        const respuesta = await fetch('/api/enviar-pedido', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ pedido })
+        });
 
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(
+                resultado.error || 'No se pudo enviar el email'
+            );
+        }
+
+        console.log('Pedido enviado por email');
+        return true;
+
+    } catch (error) {
+        console.error('Error al enviar el pedido por email:', error);
+        return false;
+    }
+}
 function renderizarVideoProducto(producto) {
     const videoContainer = document.getElementById('detail-video-container');
     const videoContent = document.getElementById('detail-video-content');
