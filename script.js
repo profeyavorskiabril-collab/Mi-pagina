@@ -1465,7 +1465,7 @@ listaProductosSimplificada = carrito.map(item => ({
                     cliente_email: usuarioActivo.email,
                     productos_comprados: listaProductosSimplificada,
                     total: totalNumerico,
-                    estado: 'Pendiente'
+                    estado: 'recibido'
                 };
 
                 // 3. RESPALDO AUTOMÁTICO EN LA NUBE: Registramos el pedido en Supabase
@@ -1486,37 +1486,7 @@ listaProductosSimplificada = carrito.map(item => ({
                 // No frenamos el flujo de WhatsApp del usuario, permitimos que continúe con ID "S/N"
             }
 
-            // 4. Armado final del cuerpo del mensaje incluyendo el ID obtenido
-     /*      let mensaje = `👑 *ORDEN - ZEN & ZEN * 👑\n\n`;
-            mensaje += `📧 *Comprador:* ${usuarioActivo.email}\n`;
-            mensaje += `💳 *Pago:* ${metodoPago}\n`;
-            mensaje += `📦 *Entrega:* ${metodoEntregaFinal}\n`;
-            
-            if (usuarioActivo.nombre) mensaje += `👤 *Nombre:* ${usuarioActivo.nombre}\n`;
-            if (usuarioActivo.telefono) mensaje += `📞 *Teléfono:* ${usuarioActivo.telefono}\n`;
-            
-            if (valorEntrega === 'envio') {
-                mensaje += `📍 *Dirección de Envío:* ${usuarioActivo.direccion}\n`;
-                mensaje += `📮 *Código Postal:* ${usuarioActivo.cp}\n`;
-            }
-            
-mensaje += `\n📦 *Artículos solicitados:*\n`;
 
-for (const item of carrito) {
-    if (tieneDescuento(item)) {
-        mensaje += `• ${item.titulo}\n`;
-        mensaje += `   Precio original: ~$${Number(item.precio).toLocaleString('es-AR')}~\n`;
-        mensaje += `   🏷️ Descuento: ${Number(item.descuento)}% OFF\n`;
-        mensaje += `   *Precio final: $${obtenerPrecioConDescuento(item).toLocaleString('es-AR')}*\n`;
-    } else {
-        mensaje += `• ${item.titulo} -> *$${Number(item.precio).toLocaleString('es-AR')}*\n`;
-    }
-}
-
-            mensaje += `\n-------------------------\n`;
-            mensaje += `💰 *Subtotal:* ${subtotalTexto}\n`;
-            mensaje += `🚚 *Costo Envío:* ${envioTexto}\n`;
-            mensaje += `💵 *TOTAL NETO:* *${totalFinalTexto}*\n`;*/
 // 5. ENVÍO DEL PEDIDO POR EMAIL
 const pedidoEmail = {
     id: idPedidoGenerado,
@@ -2138,6 +2108,7 @@ window.alert = function(mensaje) {
 // ==========================================================
 // HISTORIAL DE PEDIDOS DINÁMICO DESDE SUPABASE
 // ==========================================================
+
 async function traerHistorialPedidos() {
     if (!usuarioActivo || !usuarioActivo.email) {
         alert("Debes iniciar sesión para ver tu historial de pedidos 🔒");
@@ -2151,6 +2122,15 @@ async function traerHistorialPedidos() {
 
     container.innerHTML = "";
     if (spinner) spinner.style.display = "block";
+
+    const etapas = [
+        { id: 'recibido', titulo: 'Pedido recibido', descripcion: 'Recibimos tu pedido correctamente.', icono: '📥' },
+        { id: 'esperando_pago', titulo: 'Esperando pago', descripcion: 'Estamos esperando la confirmación de tu pago.', icono: '💳' },
+        { id: 'pagado', titulo: 'Pago confirmado', descripcion: '¡Tu pago fue confirmado!', icono: '✓' },
+        { id: 'preparando', titulo: 'Preparando tu pedido', descripcion: 'Estamos preparando tus productos.', icono: '📦' },
+        { id: 'enviado', titulo: 'Pedido enviado', descripcion: '¡Tu pedido está en camino!', icono: '🚚' },
+        { id: 'entregado', titulo: 'Pedido entregado', descripcion: '¡Esperamos que disfrutes tu compra!', icono: '🎉' }
+    ];
 
     try {
         const { data: listaPedidos, error } = await window.supabase
@@ -2170,56 +2150,205 @@ async function traerHistorialPedidos() {
 
         listaPedidos.forEach(pedido => {
             const fecha = new Date(pedido.created_at).toLocaleDateString('es-AR', {
-                day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
             });
 
-            const productos = Array.isArray(pedido.productos_comprados) 
-                ? pedido.productos_comprados 
+            const productos = Array.isArray(pedido.productos_comprados)
+                ? pedido.productos_comprados
                 : JSON.parse(pedido.productos_comprados || "[]");
 
-            let listaNombresHtml = "";
-            productos.forEach(p => {
-                // 🎯 CLASE AGREGADA: 'pedido-item-name' para controlar el color del texto del producto
-                listaNombresHtml += `<li class="pedido-item-name" style="font-size:0.9rem; margin-bottom:4px;">• ${p.titulo}</li>`;
-            });
+            const listaNombresHtml = productos.map(p => `
+                <li class="pedido-item-name" style="font-size:0.9rem; margin-bottom:5px;">
+                    • ${p.titulo}
+                </li>
+            `).join('');
+
+            const estadoActual = String(pedido.estado || 'recibido').toLowerCase().trim();
+            const indiceActual = etapas.findIndex(e => e.id === estadoActual);
+            const cancelado = estadoActual === 'cancelado';
+
+            let lineaTiempoHtml = '';
+
+            if (cancelado) {
+                lineaTiempoHtml = `
+                    <div style="
+                        padding:14px;
+                        border-radius:10px;
+                        background:rgba(255,65,65,0.08);
+                        border:1px solid rgba(255,65,65,0.3);
+                        color:#ff6565;
+                        font-weight:600;
+                    ">
+                        ✕ Pedido cancelado
+                        <p style="font-size:0.82rem; font-weight:normal; margin:6px 0 0;">
+                            Este pedido fue cancelado. Si necesitás más información, contactanos.
+                        </p>
+                    </div>
+                `;
+            } else {
+                lineaTiempoHtml = `
+                    <div style="padding:12px 4px 5px;">
+                        ${etapas.map((etapa, index) => {
+                            const completada = indiceActual !== -1 && index < indiceActual;
+                            const actual = index === indiceActual;
+                            const color = completada ? '#35c98a' : actual ? '#d6b44a' : '#777';
+                            const icono = completada ? '✓' : etapa.icono;
+                            const estadoVisual = completada || actual;
+
+                            return `
+                                <div style="display:flex; gap:13px; min-height:66px;">
+                                    <div style="
+                                        display:flex;
+                                        flex-direction:column;
+                                        align-items:center;
+                                        width:25px;
+                                        flex-shrink:0;
+                                    ">
+                                        <div style="
+                                            width:27px;
+                                            height:27px;
+                                            border-radius:50%;
+                                            display:flex;
+                                            align-items:center;
+                                            justify-content:center;
+                                            background:${estadoVisual ? color + '20' : 'rgba(130,130,130,0.10)'};
+                                            border:1px solid ${color};
+                                            color:${color};
+                                            font-size:13px;
+                                            font-weight:bold;
+                                        ">${icono}</div>
+                                        ${index < etapas.length - 1 ? `
+                                            <div style="
+                                                width:2px;
+                                                flex:1;
+                                                min-height:30px;
+                                                background:${completada ? '#35c98a' : '#555'};
+                                            "></div>
+                                        ` : ''}
+                                    </div>
+                                    <div style="padding:2px 0 17px;">
+                                        <div style="
+                                            color:${estadoVisual ? color : '#888'};
+                                            font-size:0.9rem;
+                                            font-weight:${actual ? '700' : '600'};
+                                        ">
+                                            ${etapa.titulo}
+                                            ${actual ? '<span style="font-size:0.7rem; margin-left:5px;">· ACTUAL</span>' : ''}
+                                        </div>
+                                        ${actual ? `
+                                            <div style="font-size:0.78rem; color:#aaa; margin-top:4px;">
+                                                ${etapa.descripcion}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }
 
             const tarjeta = document.createElement('div');
-            // 🎯 CLASE AGREGADA: 'pedido-historial-card' para el fondo de la tarjeta
             tarjeta.className = 'pedido-historial-card';
-            tarjeta.style.cssText = "background:#11121a; border:1px solid #222; padding:15px; border-radius:8px; display:flex; flex-direction:column; gap:10px;";
+            tarjeta.style.cssText = `
+                background:#11121a;
+                border:1px solid #292a32;
+                padding:18px;
+                border-radius:13px;
+                display:flex;
+                flex-direction:column;
+                gap:13px;
+                margin-bottom:16px;
+            `;
+
+            const tituloEstado = cancelado
+                ? 'Cancelado'
+                : indiceActual === -1
+                    ? 'Estado pendiente de actualización'
+                    : etapas[indiceActual].titulo;
+
+            const colorEstado = cancelado
+                ? '#ff6565'
+                : indiceActual === -1
+                    ? '#aaa'
+                    : '#d6b44a';
 
             tarjeta.innerHTML = `
-                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #222; padding-bottom:8px;">
-                    <span class="pedido-card-header" style="color:#888; font-size:0.85rem;">Pedido #${pedido.id} - ${fecha}</span>
-                    <span class="badge-estado" style="background:rgba(0,240,255,0.1); color:#00f0ff; padding:4px 8px; border-radius:4px; font-size:0.8rem; font-weight:bold;">
-                        ${pedido.estado || 'Procesado'}
+                <div style="
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    flex-wrap:wrap;
+                    gap:8px;
+                    border-bottom:1px solid #292a32;
+                    padding-bottom:12px;
+                ">
+                    <div>
+                        <div style="font-weight:700; color:#eee;">Pedido #${pedido.id}</div>
+                        <div class="pedido-card-header" style="font-size:0.78rem; color:#888; margin-top:4px;">${fecha}</div>
+                    </div>
+                    <span style="
+                        background:${colorEstado}18;
+                        color:${colorEstado};
+                        border:1px solid ${colorEstado}55;
+                        padding:6px 10px;
+                        border-radius:20px;
+                        font-size:0.75rem;
+                        font-weight:700;
+                    ">${tituloEstado}</span>
+                </div>
+
+                <div>
+                    <div style="font-size:0.8rem; color:#aaa; font-weight:700; margin-bottom:9px;">
+                        SEGUIMIENTO DE TU PEDIDO
+                    </div>
+                    ${lineaTiempoHtml}
+                </div>
+
+                <div style="border-top:1px solid #292a32; padding-top:12px;">
+                    <div style="font-size:0.8rem; color:#aaa; font-weight:700; margin-bottom:8px;">
+                        PRODUCTOS
+                    </div>
+                    <ul style="list-style:none; padding:0; margin:0;">
+                        ${listaNombresHtml}
+                    </ul>
+                </div>
+
+                <div style="
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    border-top:1px solid #292a32;
+                    padding-top:12px;
+                ">
+                    <span class="pedido-card-total-label" style="color:#aaa; font-size:0.9rem;">Total del pedido</span>
+                    <span class="total-precio-oro" style="color:var(--color-oro, #ffd700) !important; font-size:1.2rem; font-weight:bold;">
+                        $${Number(pedido.total).toLocaleString('es-AR')}
                     </span>
                 </div>
-                <ul style="list-style:none; padding:0; margin:0;">
-                    ${listaNombresHtml}
-                </ul>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px; font-weight:bold;">
-                    <span class="pedido-card-total-label" style="color:#aaa; font-size:0.9rem;">Total:</span>
-                    <!-- 🎯 CLASE AGREGADA: 'total-precio-oro' para blindar tu color dorado -->
-                    <span class="total-precio-oro" style="color: var(--color-oro, #ffd700) !important; font-size:1.1rem;">$${Number(pedido.total).toLocaleString('es-AR')}</span>
-                </div>
+
                 <button
                     onclick="consultarPedidoWhatsApp('${pedido.id}')"
                     style="
-                        background: transparent;
-                        color: #25D366;
-                        border: 1px solid #25D366;
-                        padding: 7px 13px;
-                        border-radius: 5px;
-                        cursor: pointer;
-                        font-size: 0.8rem;
-                        font-weight: 500;
-                        width: fit-content;
-                        align-self: flex-end;
+                        background:transparent;
+                        color:#25D366;
+                        border:1px solid #25D366;
+                        padding:9px 13px;
+                        border-radius:7px;
+                        cursor:pointer;
+                        font-size:0.8rem;
+                        font-weight:600;
+                        width:fit-content;
+                        align-self:flex-end;
                     ">
                     Consultar por WhatsApp
                 </button>
             `;
+
             container.appendChild(tarjeta);
         });
 
@@ -2229,6 +2358,7 @@ async function traerHistorialPedidos() {
         container.innerHTML = '<p style="text-align:center; color:#ff4444;">No se pudo cargar el historial de pedidos.</p>';
     }
 }
+
 
 function consultarPedidoWhatsApp(idPedido) {
     const numero = "5491125417546";
