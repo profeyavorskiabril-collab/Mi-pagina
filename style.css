@@ -4609,3 +4609,190 @@ body:not(.light-mode) #detail-price .detail-discount-badge {
         font-size: 29px;
     }
 }
+
+/* ===== FOOTER ZEN & ZEN ===== */
+
+.zen-footer {
+    margin-top: 80px;
+    background: linear-gradient(145deg, #191727, #100f18);
+    color: white;
+    border-top: 2px solid rgba(0,206,209,.45);
+}
+
+.zen-footer .footer-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 30px 50px;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+    gap: 45px;
+}
+
+/* MARCA */
+
+.footer-brand h2 {
+    font-size: 32px;
+    letter-spacing: 3px;
+    margin: 0;
+    cursor: pointer;
+    color: white;
+}
+
+.footer-brand h2 span {
+    color: #00ced1;
+}
+
+.footer-subtitle {
+    color: #00ced1;
+    font-size: 10px;
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+
+.footer-brand p,
+.footer-social p {
+    color: #aaa8ba;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 22px;
+    max-width: 290px;
+}
+
+/* COLUMNAS */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-column h3 {
+    font-size: 15px;
+    margin: 5px 0 25px;
+    color: white;
+}
+
+.footer-column h3::after {
+    content: "";
+    display: block;
+    width: 30px;
+    height: 2px;
+    background: #00ced1;
+    margin-top: 10px;
+}
+
+.footer-column > a {
+    color: #aaa8ba;
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 16px;
+    transition: .25s;
+}
+
+.footer-column > a:hover {
+    color: #00ced1;
+    transform: translateX(4px);
+}
+
+/* INSTAGRAM */
+
+.footer-column .footer-instagram {
+    color: #00ced1;
+    border: 1px solid rgba(0,206,209,.4);
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-bottom: 15px;
+}
+
+.footer-column .footer-instagram:hover {
+    background: rgba(0,206,209,.1);
+}
+
+/* TEMA */
+
+#theme-toggle-btn {
+    color: #aaa8ba;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 8px;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: .3s;
+}
+
+#theme-toggle-btn:hover {
+    color: #00ced1;
+    border-color: #00ced1;
+}
+
+/* COPYRIGHT */
+
+.zen-footer .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.08);
+    background: rgba(0,0,0,.15);
+    padding: 20px;
+    text-align: center;
+}
+
+.zen-footer .footer-bottom p {
+    color: #777487;
+    font-size: 11px;
+    margin: 5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .zen-footer .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+    }
+}
+
+@media (max-width: 500px) {
+    .zen-footer .footer-container {
+        grid-template-columns: 1fr;
+        padding: 40px 25px;
+        gap: 30px;
+    }
+}
+
+/* BOTÓN INSTAGRAM - FOOTER */
+
+.footer-column .footer-instagram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-width: 135px;
+    box-sizing: border-box;
+
+    padding: 11px 17px;
+    border: 1px solid rgba(0, 206, 209, 0.35);
+    border-radius: 10px;
+
+    color: #d9a5ff;
+    background: rgba(255, 255, 255, 0.035);
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: all 0.25s ease;
+}
+
+.footer-column .footer-instagram svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.footer-column .footer-instagram:hover {
+    color: #00ced1;
+    border-color: #00ced1;
+    background: rgba(0, 206, 209, 0.09);
+    transform: translateY(-2px);
+}

@@ -18,7 +18,7 @@
     <link rel="icon" type="image/png" href="icon.png">
      
 <!-- En el <head> para el CSS -->
-<link rel="stylesheet" href="style.css?v=1.0.8">  
+<link rel="stylesheet" href="style.css?v=1.0.9">  
 
 
     <!-- CONEXIÓN REAL A SUPABASE DESDE EL NAVEGADOR -->
@@ -27,23 +27,31 @@
 
 
 <!-- Al final del body para el JS -->
-<script src="script.js?v=1.0.9"></script>
+<script src="script.js?v=1.0.10"></script>
 
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- METAETIQUETAS OPEN GRAPH (Para WhatsApp, Instagram y Facebook) -->
-    <meta property="og:title" content="Zen & Zen | Coleccionables Premium" />
-    <meta property="og:description" content="Explorá las mejores rarezas en Hot Wheels RLC, Treasure Hunts y figuras coleccionables premium. ¡Piezas únicas para tu colección!" />
-    <!-- Cuando subas tu web, acá ponés el link de tu logo en internet -->
-    <meta property="og:image" content="https://tuweb.com" /> 
-    <meta property="og:url" content="https://tuweb.com" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Zen & Zen" />
 
-    <!-- Metaetiquetas básicas para Google -->
-    <meta name="description" content="Encuentra figuras exclusivas, Funko Pops y autos Hot Wheels Red Line Club en Argentina. Envíos locales y nacionales." />
-    <meta name="keywords" content="Hot Wheels, RLC, Funko Pop, Figuras de accion, Coleccionables, Marvel, Star Wars, Argentina" />
+<!-- METAETIQUETAS OPEN GRAPH (WhatsApp, Instagram y Facebook) -->
+<meta property="og:title" content="Zen & Zen | Coleccionismo">
+<meta property="og:description" content="Descubrí figuras originales e importadas, artículos de colección y piezas especiales de tus personajes y universos favoritos. ¡Encontrá tu próxima pieza en Zen & Zen!">
+<meta property="og:image" content="https://zenyzen.vercel.app/logo.png">
+<meta property="og:url" content="https://zenyzen.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zen & Zen">
+<meta property="og:locale" content="es_AR">
+
+<!-- METAETIQUETAS BÁSICAS PARA GOOGLE -->
+<meta name="description" content="Zen & Zen: tienda de figuras originales e importadas y artículos de coleccionismo. Encontrá figuras de anime para sumar a tu colección.">
+<meta name="keywords" content="Zen & Zen, figuras originales, figuras importadas, coleccionismo, figuras de anime, figuras coleccionables, Dragon ball, Argentina">
+<meta name="author" content="Zen & Zen">
+
+<!-- METAETIQUETAS PARA REDES SOCIALES -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zen & Zen | Figuras Originales y Coleccionismo">
+<meta name="twitter:description" content="Figuras originales e importadas y artículos de colección. ¡Encontrá tu próxima pieza en Zen & Zen!">
+<meta name="twitter:image" content="https://zenyzen.vercel.app/logo.png">
 </head>
 <body>
 
@@ -842,26 +850,75 @@
 </div>
 
 
-    <footer>
-        <div class="footer-container">
-            <div class="footer-section">
-                <h4 style="color:#00ced1; cursor:pointer;" onclick="mostrarSeccion('inicio')">Zen & Zen</h4>
-                <button id="theme-toggle-btn" style="background: none; border: none; font-size: 20px; cursor: pointer; padding: 8px;" title="Cambiar Modo de Pantalla">
-                🌓
-            </button>
-                <p>La zona definitiva para coleccionistas. Para no perderte ninguna novedad y ver imágenes exclusivas de cada ingreso</p>
-            </div>
-            <div class="footer-section">
-                <h4>Contacto</h4>
-                <ul>
-                    <li><a href="#" class="scroll-link" onclick="event.preventDefault(); mostrarInfo()">⚠️ Informacion</a></li>
-                    <li><a href="https://www.instagram.com/zenzen.coleccionismo/">📸 Instagram</a></li>
-                    
-                </ul>
-            </div>
+
+<footer class="zen-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+            <h2 onclick="mostrarSeccion('inicio')">
+                ZEN <span>&</span> ZEN
+            </h2>
+            <span class="footer-subtitle">COLECCIONISMO</span>
+
+            <p>
+                Un espacio para descubrir, encontrar y disfrutar
+                esas piezas especiales que hacen única cada colección.
+            </p>
         </div>
-        <div class="footer-bottom">&copy; 2026 Zen & Zen - Todos los derechos reservados.</div>
-    </footer>
+
+        <div class="footer-column">
+            <h3>Explorá</h3>
+            <a href="#" onclick="event.preventDefault(); mostrarSeccion('inicio')">Inicio</a>
+            <a href="#" onclick="event.preventDefault(); mostrarSeccion('tienda')">Tienda</a>
+            <a href="#" onclick="event.preventDefault(); mostrarSeccion('favoritos')">Favoritos</a>
+            <a href="#" onclick="event.preventDefault(); mostrarSeccion('perfil')">Mi perfil</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Conocenos</h3>
+            <a href="#" onclick="event.preventDefault(); mostrarSeccion('nosotros')">Sobre nosotros</a>
+            <a href="#" onclick="event.preventDefault(); mostrarInfo()">Información de compra</a>
+        </div>
+
+        <div class="footer-column footer-social">
+            <h3>Seguinos</h3>
+            <p>Descubrí nuestros ingresos y novedades.</p>
+
+
+            <a class="footer-instagram"
+               href="https://www.instagram.com/zenzen.coleccionismo/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <svg viewBox="0 0 24 24" width="21" height="21"
+                     fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>
+                </svg>
+
+                Instagram
+            </a>
+
+
+            <button id="theme-toggle-btn"
+                    title="Cambiar modo de pantalla">
+                🌓 Cambiar apariencia
+            </button>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Zen & Zen Coleccionismo. Todos los derechos reservados.</p>
+        <p>Gracias por elegirnos 💜</p>
+    </div>
+
+</footer>
+
     <!-- 🖼️ Ventana Modal de Pantalla Completa (Lightbox) -->
 <div id="lightbox-enlargement" class="lightbox-overlay" onclick="cerrarLightboxColeccion()">
     <span class="lightbox-close">&times;</span>

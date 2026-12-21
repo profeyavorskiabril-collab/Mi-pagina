@@ -452,8 +452,7 @@ function mostrarSeccion(seccion) {
     // 🎯 CONTROL INTEGRADO E INTELIGENTE PARA EL CARRITO
     const carritoSeccion = document.getElementById('view-carrito');
     const modoGuardado = localStorage.getItem("zen_theme");
-    const esClaro = modoGuardado === "light" || modoGuardado === null;
-
+    const esClaro = modoGuardado === "light";
     if (seccion === 'carrito') {
         actualizarCarritoUI();
         
@@ -479,6 +478,10 @@ function mostrarSeccion(seccion) {
     if (!window.evitarPushState) {
         history.pushState({ seccion: seccion }, "", "#" + seccion);
     }
+        window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
 }
 
 
@@ -1961,15 +1964,17 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     };
 
-    // Al cargar la página por primera vez
-    const modoGuardado = localStorage.getItem("zen_theme");
-    if (modoGuardado === "light" || modoGuardado === null) {
-        document.body.classList.add("light-mode");
-        setTimeout(() => ajustarCajaDespachoDinamica(true), 100);
-    } else {
-        document.body.classList.remove("light-mode");
-        setTimeout(() => ajustarCajaDespachoDinamica(false), 100);
-    }
+// 🌙 MODO OSCURO POR DEFECTO
+const modoGuardado = localStorage.getItem("zen_theme");
+
+if (modoGuardado === null) {
+    localStorage.setItem("zen_theme", "dark");
+}
+
+const esClaro = localStorage.getItem("zen_theme") === "light";
+
+document.body.classList.toggle("light-mode", esClaro);
+setTimeout(() => ajustarCajaDespachoDinamica(esClaro), 100);
 
    themeBtn.addEventListener("click", () => {
     const esModoClaro = document.body.classList.toggle("light-mode");
