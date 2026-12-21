@@ -2377,122 +2377,185 @@ const cantidadProductos = productos.reduce(
                     ? '#aaa'
                     : '#d6b44a';
 
-            tarjeta.innerHTML = `
-                <div style="
-                    display:flex;
-                    justify-content:space-between;
-                    align-items:center;
-                    flex-wrap:wrap;
-                    gap:8px;
-                    border-bottom:1px solid #292a32;
-                    padding-bottom:12px;
-                ">
-                    <div>
-                ${esEntregado ? `
+  
+tarjeta.innerHTML = `
+    <!-- ENCABEZADO DEL PEDIDO -->
     <div style="
         display:flex;
-        align-items:center;
         justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
         gap:10px;
-        padding:5px 0;
+        border-bottom:1px solid #292a32;
+        padding-bottom:12px;
     ">
-        <div style="display:flex; align-items:center; gap:10px;">
+        <div>
+            <div style="font-weight:700; color:#eee;">
+                Pedido #${pedido.id}
+            </div>
+            <div class="pedido-card-header" style="
+                font-size:0.78rem;
+                color:#888;
+                margin-top:4px;
+            ">${fecha}</div>
+        </div>
+
+        <span style="
+            background:${colorEstado}18;
+            color:${colorEstado};
+            border:1px solid ${colorEstado}55;
+            padding:6px 10px;
+            border-radius:20px;
+            font-size:0.75rem;
+            font-weight:700;
+        ">${tituloEstado}</span>
+    </div>
+
+    <!-- RESUMEN COMPACTO PARA PEDIDOS ENTREGADOS -->
+    ${esEntregado ? `
+        <div style="
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:12px;
+            padding:5px 0;
+        ">
             <div style="
-                width:36px;
-                height:36px;
-                border-radius:50%;
-                background:rgba(53,201,138,0.12);
                 display:flex;
                 align-items:center;
-                justify-content:center;
+                gap:12px;
+                min-width:0;
             ">
-                <span style="color:#35c98a; font-size:19px;">✓</span>
+                <div style="
+                    width:42px;
+                    height:42px;
+                    min-width:42px;
+                    border-radius:50%;
+                    background:rgba(53,201,138,0.12);
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                ">
+                    <span style="color:#35c98a; font-size:22px;">✓</span>
+                </div>
+
+                <div>
+                    <div style="
+                        color:#35c98a;
+                        font-weight:600;
+                        font-size:0.88rem;
+                    ">¡Compra completada!</div>
+
+                    <div style="
+                        color:#999;
+                        font-size:0.78rem;
+                        margin-top:4px;
+                    ">${cantidadProductos} productos</div>
+                </div>
             </div>
-            <div>
-                <div style="color:#35c98a; font-weight:600; font-size:0.88rem;">
-                    ¡Pedido entregado!
-                </div>
-                <div style="color:#999; font-size:0.78rem;">
-                    ${cantidadProductos} productos
-                </div>
+
+            <div style="
+                color:#d6b44a;
+                font-weight:bold;
+                font-size:1.15rem;
+                white-space:nowrap;
+            ">
+                $${Number(pedido.total).toLocaleString('es-AR')}
             </div>
         </div>
-        <span style="color:#d6b44a; font-weight:bold; white-space:nowrap;">
-            $${Number(pedido.total).toLocaleString('es-AR')}
-        </span>
+
+        <button class="btn-ver-detalles-pedido" style="
+            background:transparent;
+            border:1px solid #444;
+            color:#aaa;
+            padding:7px 12px;
+            border-radius:7px;
+            cursor:pointer;
+            font-size:0.78rem;
+            align-self:flex-start;
+        ">Ver detalles ↓</button>
+    ` : ''}
+
+    <!-- DETALLES DEL PEDIDO -->
+    <div class="pedido-detalles" style="
+        display:${esEntregado ? 'none' : 'block'};
+    ">
+
+        <div>
+            <div style="
+                font-size:0.8rem;
+                color:#aaa;
+                font-weight:700;
+                margin-bottom:9px;
+            ">SEGUIMIENTO DE TU PEDIDO</div>
+
+            ${lineaTiempoHtml}
+        </div>
+
+        <!-- PRODUCTOS -->
+        <div style="
+            border-top:1px solid #292a32;
+            padding-top:12px;
+        ">
+            <div style="
+                font-size:0.8rem;
+                color:#aaa;
+                font-weight:700;
+                margin-bottom:8px;
+            ">PRODUCTOS</div>
+
+            <ul style="
+                list-style:none;
+                padding:0;
+                margin:0;
+            ">
+                ${listaNombresHtml}
+            </ul>
+        </div>
+
+        <!-- TOTAL -->
+        <div style="
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            border-top:1px solid #292a32;
+            padding-top:12px;
+        ">
+            <span class="pedido-card-total-label" style="
+                color:#aaa;
+                font-size:0.9rem;
+            ">Total del pedido</span>
+
+            <span class="total-precio-oro" style="
+                color:var(--color-oro, #ffd700) !important;
+                font-size:1.2rem;
+                font-weight:bold;
+            ">
+                $${Number(pedido.total).toLocaleString('es-AR')}
+            </span>
+        </div>
+
+        <!-- WHATSAPP -->
+        <button
+            onclick="consultarPedidoWhatsApp('${pedido.id}')"
+            style="
+                background:transparent;
+                color:#25D366;
+                border:1px solid #25D366;
+                padding:9px 13px;
+                border-radius:7px;
+                cursor:pointer;
+                font-size:0.8rem;
+                font-weight:600;
+                width:fit-content;
+                align-self:flex-end;
+            ">
+            Consultar por WhatsApp
+        </button>
+
     </div>
-    <button class="btn-ver-detalles-pedido" style="
-        background:transparent;
-        border:1px solid #444;
-        color:#aaa;
-        padding:8px 12px;
-        border-radius:7px;
-        cursor:pointer;
-        font-size:0.78rem;
-        align-self:flex-start;
-    ">Ver detalles ↓</button>
-` : ''}
-                        <div style="font-weight:700; color:#eee;">Pedido #${pedido.id}</div>
-                        <div class="pedido-card-header" style="font-size:0.78rem; color:#888; margin-top:4px;">${fecha}</div>
-                    </div>
-                    <span style="
-                        background:${colorEstado}18;
-                        color:${colorEstado};
-                        border:1px solid ${colorEstado}55;
-                        padding:6px 10px;
-                        border-radius:20px;
-                        font-size:0.75rem;
-                        font-weight:700;
-                    ">${tituloEstado}</span>
-                </div>
-<div class="pedido-detalles" style="display:${esEntregado ? 'none' : 'block'};">
-                <div>
-                    <div style="font-size:0.8rem; color:#aaa; font-weight:700; margin-bottom:9px;">
-                        SEGUIMIENTO DE TU PEDIDO
-                    </div>
-                    ${lineaTiempoHtml}
-                </div>
+`;
 
-                <div style="border-top:1px solid #292a32; padding-top:12px;">
-                    <div style="font-size:0.8rem; color:#aaa; font-weight:700; margin-bottom:8px;">
-                        PRODUCTOS
-                    </div>
-                    <ul style="list-style:none; padding:0; margin:0;">
-                        ${listaNombresHtml}
-                    </ul>
-                </div>
-
-                <div style="
-                    display:flex;
-                    justify-content:space-between;
-                    align-items:center;
-                    border-top:1px solid #292a32;
-                    padding-top:12px;
-                ">
-                    <span class="pedido-card-total-label" style="color:#aaa; font-size:0.9rem;">Total del pedido</span>
-                    <span class="total-precio-oro" style="color:var(--color-oro, #ffd700) !important; font-size:1.2rem; font-weight:bold;">
-                        $${Number(pedido.total).toLocaleString('es-AR')}
-                    </span>
-                </div>
-
-                <button
-                    onclick="consultarPedidoWhatsApp('${pedido.id}')"
-                    style="
-                        background:transparent;
-                        color:#25D366;
-                        border:1px solid #25D366;
-                        padding:9px 13px;
-                        border-radius:7px;
-                        cursor:pointer;
-                        font-size:0.8rem;
-                        font-weight:600;
-                        width:fit-content;
-                        align-self:flex-end;
-                    ">
-                    Consultar por WhatsApp
-                </button>
-</div>
-            `;
 const btnDetalles = tarjeta.querySelector('.btn-ver-detalles-pedido');
 
 if (btnDetalles) {
