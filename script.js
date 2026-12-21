@@ -1448,6 +1448,8 @@ async function finalizarOrden() {
                 // 1. Simplificamos el carrito para enviarlo limpio en formato JSON a tu tabla
 listaProductosSimplificada = carrito.map(item => ({
     titulo: item.titulo,
+    imagen: item.imagen || "",
+    cantidad: Number(item.cantidad || item.quantity || 1),
     precio_original: Number(item.precio),
     descuento: tieneDescuento(item) ? Number(item.descuento) : 0,
     precio_final: obtenerPrecioConDescuento(item)
@@ -2147,7 +2149,22 @@ async function traerHistorialPedidos() {
             container.innerHTML = '<p style="text-align:center; color:#aaa; padding:30px;">Aún no has realizado ningún pedido en la tienda.</p>';
             return;
         }
+// Buscamos imágenes del catálogo para recuperar pedidos anteriores
+const { data: catalogoImagenes } = await window.supabase
+    .from('productos')
+    .select('titulo, imagen, imagen_2, imagen_3');
 
+const normalizarTitulo = texto =>
+    String(texto || '').trim().toLowerCase();
+
+const mapaImagenes = new Map();
+
+(catalogoImagenes || []).forEach(producto => {
+    mapaImagenes.set(
+        normalizarTitulo(producto.titulo),
+        producto.imagen || producto.imagen_2 || producto.imagen_3 || ""
+    );
+});
         listaPedidos.forEach(pedido => {
             const fecha = new Date(pedido.created_at).toLocaleDateString('es-AR', {
                 day: '2-digit',
@@ -2161,11 +2178,84 @@ async function traerHistorialPedidos() {
                 ? pedido.productos_comprados
                 : JSON.parse(pedido.productos_comprados || "[]");
 
-            const listaNombresHtml = productos.map(p => `
-                <li class="pedido-item-name" style="font-size:0.9rem; margin-bottom:5px;">
-                    • ${p.titulo}
-                </li>
-            `).join('');
+const listaNombresHtml = productos.map(p => {
+
+    const imagenOriginal = p.imagen ||
+        mapaImagenes.get(normalizarTitulo(p.titulo)) || "";
+
+    const imagen = (Array.isArray(imagenOriginal)
+        ? imagenOriginal[0]
+        : String(imagenOriginal)
+    ).split(',')[0].trim();
+
+    const cantidad = Number(p.cantidad || 1);
+    const precio = Number(p.precio_final ?? p.precio_original ?? 0);
+
+    return `
+        <li style="
+            display:flex;
+            align-items:center;
+            gap:12px;
+            padding:10px 0;
+            border-bottom:1px solid #292a32;
+            list-style:none;
+        ">
+            ${imagen ? `
+                <img
+                    src="${imagen}"
+                    alt="${p.titulo}"
+                    loading="lazy"
+                    onerror="this.style.display='none'"
+                    style="
+                        width:62px;
+                        height:62px;
+                        object-fit:contain;
+                        border-radius:9px;
+                        background:#22232c;
+                        padding:4px;
+                        flex-shrink:0;
+                    "
+                >
+            ` : `
+                <div style="
+                    width:62px;
+                    height:62px;
+                    border-radius:9px;
+                    background:#22232c;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    font-size:23px;
+                    flex-shrink:0;
+                ">📦</div>
+            `}
+
+            <div style="flex:1; min-width:0;">
+                <div style="
+                    color:#eee;
+                    font-size:0.9rem;
+                    font-weight:600;
+                    line-height:1.4;
+                ">${p.titulo}</div>
+
+                <div style="
+                    color:#999;
+                    font-size:0.78rem;
+                    margin-top:5px;
+                ">Cantidad: ${cantidad}</div>
+            </div>
+
+            <div style="
+                color:var(--color-oro, #ffd700);
+                font-size:0.9rem;
+                font-weight:600;
+                white-space:nowrap;
+            ">
+                $${(precio * cantidad).toLocaleString('es-AR')}
+            </div>
+        </li>
+    `;
+}).join('');
 
             const estadoActual = String(pedido.estado || 'recibido').toLowerCase().trim();
             const indiceActual = etapas.findIndex(e => e.id === estadoActual);
