@@ -2165,7 +2165,8 @@ const mapaImagenes = new Map();
         producto.imagen || producto.imagen_2 || producto.imagen_3 || ""
     );
 });
-        listaPedidos.forEach(pedido => {
+        listaPedidos.forEach((pedido, indicePedido) => {
+    const numeroPedidoCliente = listaPedidos.length - indicePedido;
             const fecha = new Date(pedido.created_at).toLocaleDateString('es-AR', {
                 day: '2-digit',
                 month: '2-digit',
@@ -2391,7 +2392,7 @@ tarjeta.innerHTML = `
     ">
         <div>
             <div style="font-weight:700; color:#eee;">
-                Pedido #${pedido.id}
+                Pedido #${numeroPedidoCliente}
             </div>
             <div class="pedido-card-header" style="
                 font-size:0.78rem;
