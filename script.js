@@ -2346,7 +2346,12 @@ const listaNombresHtml = productos.map(p => {
                     </div>
                 `;
             }
+const esEntregado = estadoActual === 'entregado';
 
+const cantidadProductos = productos.reduce(
+    (total, p) => total + Number(p.cantidad || 1),
+    0
+);
             const tarjeta = document.createElement('div');
             tarjeta.className = 'pedido-historial-card';
             tarjeta.style.cssText = `
@@ -2383,6 +2388,50 @@ const listaNombresHtml = productos.map(p => {
                     padding-bottom:12px;
                 ">
                     <div>
+                ${esEntregado ? `
+    <div style="
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:10px;
+        padding:5px 0;
+    ">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <div style="
+                width:36px;
+                height:36px;
+                border-radius:50%;
+                background:rgba(53,201,138,0.12);
+                display:flex;
+                align-items:center;
+                justify-content:center;
+            ">
+                <span style="color:#35c98a; font-size:19px;">✓</span>
+            </div>
+            <div>
+                <div style="color:#35c98a; font-weight:600; font-size:0.88rem;">
+                    ¡Pedido entregado!
+                </div>
+                <div style="color:#999; font-size:0.78rem;">
+                    ${cantidadProductos} productos
+                </div>
+            </div>
+        </div>
+        <span style="color:#d6b44a; font-weight:bold; white-space:nowrap;">
+            $${Number(pedido.total).toLocaleString('es-AR')}
+        </span>
+    </div>
+    <button class="btn-ver-detalles-pedido" style="
+        background:transparent;
+        border:1px solid #444;
+        color:#aaa;
+        padding:8px 12px;
+        border-radius:7px;
+        cursor:pointer;
+        font-size:0.78rem;
+        align-self:flex-start;
+    ">Ver detalles ↓</button>
+` : ''}
                         <div style="font-weight:700; color:#eee;">Pedido #${pedido.id}</div>
                         <div class="pedido-card-header" style="font-size:0.78rem; color:#888; margin-top:4px;">${fecha}</div>
                     </div>
@@ -2396,7 +2445,7 @@ const listaNombresHtml = productos.map(p => {
                         font-weight:700;
                     ">${tituloEstado}</span>
                 </div>
-
+<div class="pedido-detalles" style="display:${esEntregado ? 'none' : 'block'};">
                 <div>
                     <div style="font-size:0.8rem; color:#aaa; font-weight:700; margin-bottom:9px;">
                         SEGUIMIENTO DE TU PEDIDO
@@ -2442,6 +2491,7 @@ const listaNombresHtml = productos.map(p => {
                     ">
                     Consultar por WhatsApp
                 </button>
+</div>
             `;
 
             container.appendChild(tarjeta);
