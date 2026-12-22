@@ -1228,8 +1228,9 @@ function cerrarModalDetail() {
 // ==========================================================
 // SINCRONIZAR CARRITO CON LOS PRODUCTOS ACTUALES DE SUPABASE
 // ==========================================================
+
 async function sincronizarCarritoConNube() {
-    if (!carrito.length) return { ok: true, cambios: false };
+    if (!carrito.length) return { ok: true, cambios: false, eliminados: [] };
 
     try {
         const ids = carrito.map(item => item.id);
@@ -1243,56 +1244,80 @@ async function sincronizarCarritoConNube() {
 
         const productosActuales = data || [];
         let huboCambios = false;
-        let productosEliminados = [];
+        let productosNoDisponibles = [];
 
-        const carritoActualizado = [];
-
-        carrito.forEach(itemAnterior => {
+        const carritoActualizado = carrito.map(itemAnterior => {
             const actual = productosActuales.find(
                 p => String(p.id) === String(itemAnterior.id)
             );
 
-            // Si el producto ya no existe o no tiene stock disponible
-            if (!actual || Number(actual.stock) <= 0) {
-                productosEliminados.push(itemAnterior.titulo);
-                huboCambios = true;
-                return;
+            let motivo = "";
+
+            if (!actual) {
+                motivo = "eliminado";
+            } else if (Number(actual.stock) === 0) {
+                motivo = "reservado";
+            } else if (Number(actual.stock) === -1) {
+                motivo = "agotado";
+            } else if (Number(actual.stock) < 0) {
+                motivo = "agotado";
             }
 
-            // Comparamos precio y descuento
+            // Si no está disponible, lo conservamos en el carrito
+            if (motivo) {
+                if (itemAnterior._motivoNoDisponible !== motivo) {
+                    huboCambios = true;
+                }
+
+                productosNoDisponibles.push(itemAnterior.titulo);
+
+                return {
+                    ...itemAnterior,
+                    _noDisponible: true,
+                    _motivoNoDisponible: motivo
+                };
+            }
+
+            // Si vuelve a tener stock, recuperamos el producto normalmente
             const precioCambio =
                 Number(itemAnterior.precio) !== Number(actual.precio);
 
             const descuentoCambio =
                 Number(itemAnterior.descuento || 0) !== Number(actual.descuento || 0);
 
-            if (precioCambio || descuentoCambio) {
+            if (
+                precioCambio ||
+                descuentoCambio ||
+                itemAnterior._noDisponible
+            ) {
                 huboCambios = true;
             }
 
-            // Conservamos los datos actuales de Supabase
-            carritoActualizado.push(actual);
+            const productoActualizado = { ...actual };
+            delete productoActualizado._noDisponible;
+            delete productoActualizado._motivoNoDisponible;
+
+            return productoActualizado;
         });
 
-        carrito = carritoActualizado;
+        carrito.splice(0, carrito.length, ...carritoActualizado);
 
-        // Actualizamos el almacenamiento del navegador
         localStorage.setItem('zen_carrito', JSON.stringify(carrito));
 
-        // Actualizamos los importes y la presentación
         actualizarCarritoUI();
 
         return {
             ok: true,
             cambios: huboCambios,
-            eliminados: productosEliminados
+            eliminados: productosNoDisponibles
         };
 
     } catch (error) {
         console.error("Error al sincronizar el carrito:", error);
-        return { ok: false, cambios: false };
+        return { ok: false, cambios: false, eliminados: [] };
     }
 }
+
 
 function quitarDelCarrito(index) { 
     carrito.splice(index, 1); 
@@ -1307,15 +1332,32 @@ function actualizarCarritoUI() {
     container.innerHTML = '';
     let total = 0;
 
-    if (carrito.length === 0) {
-        container.innerHTML = '<h3 style="text-align:center; padding:20px; color:#aaa;">Tu carrito de Zen & Zen está vacío</h3>';
-        document.getElementById('resumen-total').textContent = `$0`;
-        return;
-    }
+if (carrito.length === 0) {
+    container.innerHTML = '<h3 style="text-align:center; padding:20px; color:#aaa;">Tu carrito de Zen & Zen está vacío</h3>';
+
+    document.getElementById('resumen-total').textContent = '$0';
+
+    localStorage.setItem('zen_carrito', JSON.stringify(carrito));
+
+    calcularTotalPedido();
+
+    return;
+}
 
     // Recorremos el carrito inyectando la nueva estructura profesional, limpia y elástica
     carrito.forEach((item, index) => {
-        total += obtenerPrecioConDescuento(item);
+        if (!item._noDisponible) {
+    total += obtenerPrecioConDescuento(item);
+}
+
+        const noDisponible = item._noDisponible === true;
+
+        const mensajeDisponibilidad =
+            item._motivoNoDisponible === 'reservado'
+                ? '🔒 Este artículo está reservado y no se encuentra disponible para la compra.'
+                : item._motivoNoDisponible === 'agotado'
+                    ? '⊘ Este artículo se agotó y ya no está disponible.'
+                    : 'Este artículo ya no se encuentra en nuestro catálogo.';
 
         // ==========================================================
         // CORRECCIÓN MULTI-FOTO: Extraemos solo la primera imagen para el carrito
@@ -1335,6 +1377,38 @@ function actualizarCarritoUI() {
                 <!-- 2. Información del Artículo (Arreglado el montado de textos) -->
                 <div class="cart-item-details">
                     <h4 class="cart-item-main-title">${item.titulo}</h4>
+            ${noDisponible ? `
+    <div style="
+        margin-top:8px;
+        padding:10px 12px;
+        border:1px solid rgba(220,80,80,.35);
+        background:rgba(220,80,80,.08);
+        border-radius:8px;
+        color:#e58b8b;
+        font-size:12px;
+        line-height:1.5;
+    ">
+        <strong>Artículo no disponible</strong><br>
+        ${mensajeDisponibilidad}
+        <button
+            type="button"
+            onclick="quitarDelCarrito(${index})"
+            style="
+                display:block;
+                margin-top:9px;
+                padding:7px 12px;
+                border:1px solid rgba(220,80,80,.5);
+                border-radius:6px;
+                background:transparent;
+                color:#e58b8b;
+                cursor:pointer;
+                font-size:12px;
+            "
+        >
+            Quitar del carrito
+        </button>
+    </div>
+` : ''}
                     ${tieneDescuento(item) ? `
     <div class="cart-discount-prices">
 <span class="cart-discount-badge">
@@ -1389,7 +1463,10 @@ function actualizarCarritoUI() {
 function calcularTotalPedido() {
     // 1. Calcular subtotal de los Funkos
 let subtotal = 0;
+
 carrito.forEach(producto => {
+    if (producto._noDisponible) return;
+
     let precioFinal = obtenerPrecioConDescuento(producto);
     subtotal += precioFinal;
 });
@@ -1495,7 +1572,11 @@ async function finalizarOrden() {
         alert("Tu carrito quedó vacío porque los productos ya no están disponibles.");
         return;
     }
-
+// BLOQUEAR COMPRA SI HAY PRODUCTOS NO DISPONIBLES
+if (carrito.some(item => item._noDisponible)) {
+    alert("Tu carrito tiene artículos reservados o agotados. Quitalos para poder continuar con la compra.");
+    return;
+}
     const selectorEntrega = document.getElementById('metodo-entrega-select');
     const valorEntrega = selectorEntrega ? selectorEntrega.value : "retiro_estacion";
     
@@ -1578,7 +1659,12 @@ btnAceptar.onclick = async () => {
         mostrarSeccion('carrito');
         return;
     }
-
+// ÚLTIMA VERIFICACIÓN DE DISPONIBILIDAD
+if (carrito.some(item => item._noDisponible)) {
+    alert("Tu carrito todavía tiene artículos reservados o agotados. Quitalos antes de confirmar el pedido.");
+    mostrarSeccion('carrito');
+    return;
+}
     if (typeof mostrarAlertaZen === 'function') {
        mostrarAlertaZen("¡Estamos procesando tu pedido!", "success");
     }
