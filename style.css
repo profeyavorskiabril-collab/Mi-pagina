@@ -5536,3 +5536,24 @@ body:not(.light-mode) #detail-price .detail-discount-badge {
         height: 210px !important;
     }
 }
+/* FLECHAS DEL CARRUSEL EN MÓVILES */
+
+@media (max-width: 600px) {
+
+    #view-inicio .carousel-btn {
+        width: 28px !important;
+        height: 28px !important;
+        padding: 0 !important;
+        font-size: 12px !important;
+        opacity: 0.8;
+        background: rgba(15, 10, 25, 0.65) !important;
+    }
+
+    #view-inicio .carousel-btn.prev {
+        left: 5px !important;
+    }
+
+    #view-inicio .carousel-btn.next {
+        right: 5px !important;
+    }
+}
