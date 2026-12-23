@@ -529,15 +529,83 @@ function forzarCarritoSiempreOscuro() {
     console.log("🔒 Escudo Zen: Se anuló el modo claro dentro del carrito con éxito.");
 }
 //======================CARRUCEL====================
+
+let intervaloCarrusel;
+
+function iniciarCarrusel() {
+    const carousel = document.getElementById('carousel');
+    const indicadores = document.getElementById('carousel-indicadores');
+
+    if (!carousel || !indicadores) return;
+
+    const cantidad = carousel.children.length;
+
+    // Crear indicadores
+    indicadores.innerHTML = '';
+
+    for (let i = 0; i < cantidad; i++) {
+        const punto = document.createElement('button');
+        punto.className = 'carousel-indicador';
+        punto.type = 'button';
+        punto.setAttribute('aria-label', `Ir a la imagen ${i + 1}`);
+        punto.onclick = () => irASlide(i);
+        indicadores.appendChild(punto);
+    }
+
+    actualizarCarrusel();
+
+    clearInterval(intervaloCarrusel);
+    intervaloCarrusel = setInterval(() => cambiarSlide(1), 6000);
+}
+
+function actualizarCarrusel() {
+    const carousel = document.getElementById('carousel');
+    const indicadores = document.querySelectorAll('.carousel-indicador');
+
+    if (!carousel) return;
+
+    const cantidad = carousel.children.length;
+    if (cantidad === 0) return;
+
+    carousel.style.width = `${cantidad * 100}%`;
+
+    Array.from(carousel.children).forEach(imagen => {
+        imagen.style.width = `${100 / cantidad}%`;
+        imagen.style.flexShrink = '0';
+    });
+
+    carousel.style.transform =
+        `translateX(-${indiceSlideActual * (100 / cantidad)}%)`;
+
+    indicadores.forEach((punto, i) => {
+        punto.classList.toggle('activo', i === indiceSlideActual);
+    });
+}
+
 function cambiarSlide(dir) {
     const carousel = document.getElementById('carousel');
     if (!carousel) return;
-    indiceSlideActual += dir;
-    if (indiceSlideActual >= carousel.children.length) indiceSlideActual = 0;
-    if (indiceSlideActual < 0) indiceSlideActual = carousel.children.length - 1;
-    carousel.style.transform = `translateX(-${indiceSlideActual * 50}%)`;
+
+    const cantidad = carousel.children.length;
+    if (cantidad === 0) return;
+
+    indiceSlideActual = (indiceSlideActual + dir + cantidad) % cantidad;
+
+    actualizarCarrusel();
 }
-setInterval(() => cambiarSlide(1), 6000);
+
+function irASlide(indice) {
+    indiceSlideActual = indice;
+    actualizarCarrusel();
+
+    clearInterval(intervaloCarrusel);
+    intervaloCarrusel = setInterval(() => cambiarSlide(1), 6000);
+}
+
+window.addEventListener('load', () => {
+    iniciarCarrusel();
+});
+
 // ==========================================
 // FUNCIONES DE CONTROL DE MODAL AUTH
 // ==========================================
@@ -562,7 +630,7 @@ if (helperRow) {
 }
 
 }
-
+//USUARIO
 
 async function procesarIdentificacionUsuario(e) {
     e.preventDefault();
@@ -759,75 +827,311 @@ function aplicarInterfazUsuario() {
     }
     
     cargarDatosPerfilEnFormulario();
+    activarEdicionPerfil(false);
 }
 
 function cargarDatosPerfilEnFormulario() {
     if (!usuarioActivo) return;
+    const nombrePerfil = (usuarioActivo.nombre || '').trim();
+    const iniciales = nombrePerfil
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(parte => parte.charAt(0).toUpperCase())
+        .join('');
 
-    // 🌟 TRUCO RESOLUTIVO: Buscamos cualquier etiqueta que contenga la palabra "Correo Electrónico"
-    let emailContenedor = document.getElementById('user-profile-email');
-    
-    // Si el ID no existía, lo buscamos recorriendo los elementos de texto del perfil
-    if (!emailContenedor) {
-        const etiquetas = document.querySelectorAll('.form-section p, .form-section span, .form-section div, .form-section label');
-        for (let el of etiquetas) {
-            if (el.innerText.includes('Correo Electrónico:')) {
-                emailContenedor = el;
-                break;
+    document.getElementById('perf-nombre-display').textContent =
+        nombrePerfil || 'Mi cuenta';
+
+    document.getElementById('perf-avatar').textContent =
+        iniciales || 'Z';
+    const emailContenedor = document.getElementById('perf-email-display');
+
+    if (emailContenedor) {
+        emailContenedor.textContent = usuarioActivo.email || 'No especificado';
+    }
+
+    if (document.getElementById('perf-nombre'))
+        document.getElementById('perf-nombre').value = usuarioActivo.nombre || "";
+
+    const campoTelefono = document.getElementById('perf-telefono');
+    const selectorPais = document.getElementById('perf-pais');
+
+    if (campoTelefono && selectorPais) {
+        const guardado = (usuarioActivo.telefono || '').trim();
+        let numero = guardado.replace(/\D/g, '');
+
+        if (numero.startsWith('00')) {
+            numero = numero.slice(2);
+        }
+
+        selectorPais.value = 'AR';
+
+        // Si el teléfono tiene característica internacional,
+        // buscamos el país correspondiente.
+        if (guardado.startsWith('+') || guardado.startsWith('00')) {
+            const pais = Object.keys(prefijosPerfil)
+                .sort((a, b) => prefijosPerfil[b].length - prefijosPerfil[a].length)
+                .find(p => numero.startsWith(prefijosPerfil[p]));
+
+            if (pais) {
+                selectorPais.value = pais;
+                numero = numero.slice(prefijosPerfil[pais].length);
+
+                if (pais === 'AR' && numero.length === 11 && numero.startsWith('9')) {
+                    numero = numero.slice(1);
+                }
             }
         }
-    }
 
-    // Si logramos encontrar la etiqueta (ya sea por ID o por el texto)
-    if (emailContenedor) {
-        const emailReal = usuarioActivo.email || usuarioActivo.correo || (usuarioActivo.user ? usuarioActivo.user.email : '');
-        
-        // Sobreescribimos el texto completo con el email del usuario activo
-        emailContenedor.innerHTML = `<strong>Correo Electrónico:</strong> ${emailReal ? emailReal : "No especificado"}`;
-    }
-
-    // Llenamos los casilleros de los formularios (esto ya te funcionaba perfecto)
-    if(document.getElementById('perf-nombre')) document.getElementById('perf-nombre').value = usuarioActivo.nombre || "";
-    if(document.getElementById('perf-telefono')) document.getElementById('perf-telefono').value = usuarioActivo.telefono || "";
-    if(document.getElementById('perf-direccion')) document.getElementById('perf-direccion').value = usuarioActivo.direccion || "";
-    if(document.getElementById('perf-cp')) document.getElementById('perf-cp').value = usuarioActivo.cp || "";
+    campoTelefono.value = numero;
+    actualizarBanderaPerfil();
 }
 
+    // Dirección de envío
+    document.getElementById('perf-calle').value =
+        usuarioActivo.calle || usuarioActivo.direccion || '';
 
+    document.getElementById('perf-numero').value =
+        usuarioActivo.numero || '';
+
+    document.getElementById('perf-piso-depto').value =
+        usuarioActivo.piso_departamento || '';
+
+    document.getElementById('perf-localidad').value =
+        usuarioActivo.localidad || '';
+
+    document.getElementById('perf-provincia').value =
+        usuarioActivo.provincia || '';
+
+    document.getElementById('perf-cp').value =
+        usuarioActivo.cp || '';
+}
+const prefijosPerfil = {
+    AR: '54',
+    UY: '598',
+    CL: '56',
+    BR: '55',
+    PY: '595',
+    BO: '591',
+    PE: '51',
+    CO: '57',
+    MX: '52',
+    ES: '34',
+    US: '1'
+};
+
+function prepararTelefonoPerfil() {
+    const pais = document.getElementById('perf-pais').value;
+    const prefijo = prefijosPerfil[pais];
+    let numero = document.getElementById('perf-telefono')
+        .value.replace(/\D/g, '');
+
+    if (!numero) return '';
+
+    // Quitar la característica si ya fue ingresada
+    if (numero.startsWith('00' + prefijo)) {
+        numero = numero.slice(2 + prefijo.length);
+    } else if (numero.startsWith(prefijo) &&
+               numero.length > 10) {
+        numero = numero.slice(prefijo.length);
+    }
+
+    if (pais === 'AR') {
+        // Quitar el 9 internacional si ya está incluido
+        if (numero.length === 11 && numero.startsWith('9')) {
+            numero = numero.slice(1);
+        }
+
+        if (numero.length !== 10) {
+            throw new Error(
+                'Ingresá el código de área y el celular argentino, sin 0 ni 15.'
+            );
+        }
+
+        return '+549' + numero;
+    }
+
+    if (numero.length < 6 || prefijo.length + numero.length > 15) {
+        throw new Error('Revisá el número de teléfono ingresado.');
+    }
+
+    return '+' + prefijo + numero;
+}
 async function guardarDatosPerfil(e) {
     e.preventDefault();
-    if (!usuarioActivo) { alert("No hay una sesión activa."); return; }
-    
-    // 1. Guardamos los datos de los inputs directo en el objeto de la sesión activa
-    usuarioActivo.nombre = document.getElementById('perf-nombre').value;
-    usuarioActivo.telefono = document.getElementById('perf-telefono').value;
-    usuarioActivo.direccion = document.getElementById('perf-direccion').value;
-    usuarioActivo.cp = document.getElementById('perf-cp').value;
-    
-    // Guardamos la sesión actualizada en el LocalStorage
-    localStorage.setItem('zen_sesion', JSON.stringify(usuarioActivo));
-    
+
+    if (!usuarioActivo) {
+        alert("No hay una sesión activa.");
+        return;
+    }
+
     try {
-        // 2. Enviamos la actualización limpia a Supabase
-        if (window.supabase && typeof window.supabase.from === 'function') {
-            const { error } = await window.supabase.from('usuarios')
-                .update({ 
-                    nombre: usuarioActivo.nombre, 
-                    telefono: usuarioActivo.telefono,
-                    direccion: usuarioActivo.direccion,
-                    cp: usuarioActivo.cp
-                })
-                .eq('email', usuarioActivo.email);
-            
-            if (error) throw error;
+        const calle = document.getElementById('perf-calle').value.trim();
+        const numero = document.getElementById('perf-numero').value.trim();
+        const piso = document.getElementById('perf-piso-depto').value.trim();
+        const localidad = document.getElementById('perf-localidad').value.trim();
+        const provincia = document.getElementById('perf-provincia').value.trim();
+        const cp = document.getElementById('perf-cp').value.trim();
+        const cpLimpio = cp.toUpperCase().replace(/\s/g, '');
+
+        const formatoCPValido =
+            /^\d{4}$/.test(cpLimpio) ||
+            /^[A-Z]\d{4}[A-Z]{3}$/.test(cpLimpio);
+
+        if (!formatoCPValido) {
+            alert('Ingresá un código postal válido. Ejemplo: 1642 o B1642ABC.');
+            document.getElementById('perf-cp').focus();
+            return;
         }
-        alert("¡Perfil guardado con éxito en la nube!");
-        mostrarSeccion('inicio');
-    } catch (err) { 
-        alert("Error al guardar en Supabase: " + err.message); 
+        // Conservamos una dirección completa para el checkout actual.
+        const direccionCompleta = [
+            [calle, numero].filter(Boolean).join(' '),
+            piso,
+            localidad,
+            provincia
+        ].filter(Boolean).join(', ');
+
+        const datos = {
+            nombre: document.getElementById('perf-nombre').value.trim(),
+            telefono: prepararTelefonoPerfil(),
+            calle: calle,
+            numero: numero,
+            piso_departamento: piso,
+            localidad: localidad,
+            provincia: provincia,
+            direccion: direccionCompleta,
+            cp: cpLimpio
+        };
+
+        const { error } = await window.supabase
+            .from('usuarios')
+            .update(datos)
+            .eq('email', usuarioActivo.email);
+
+        if (error) throw error;
+
+        Object.assign(usuarioActivo, datos);
+
+        localStorage.setItem(
+            'zen_sesion',
+            JSON.stringify(usuarioActivo)
+        );
+
+        alert("¡Perfil guardado con éxito!");
+        cargarDatosPerfilEnFormulario();
+        activarEdicionPerfil(false);
+
+    } catch (err) {
+        alert("No se pudo guardar el perfil: " + err.message);
     }
 }
 
+
+function activarEdicionPerfil(editar) {
+    const campos = [
+        'perf-nombre',
+        'perf-telefono',
+        'perf-calle',
+        'perf-numero',
+        'perf-piso-depto',
+        'perf-localidad',
+        'perf-provincia',
+        'perf-cp'
+    ];
+    campos.forEach(id => {
+        const campo = document.getElementById(id);
+        if (campo) campo.disabled = !editar;
+    });
+
+    // También habilitamos o bloqueamos el selector de país.
+    const selectorPais = document.getElementById('perf-pais');
+    const botonPais = document.getElementById('pais-actual');
+
+    if (selectorPais) selectorPais.disabled = !editar;
+    if (botonPais) botonPais.disabled = !editar;
+
+    document.getElementById('btn-editar-perfil').hidden = editar;
+    document.getElementById('btn-guardar-perfil').hidden = !editar;
+    document.getElementById('btn-cancelar-perfil').hidden = !editar;
+}
+
+function cancelarEdicionPerfil() {
+    cargarDatosPerfilEnFormulario();
+    activarEdicionPerfil(false);
+}
+
+document.getElementById('btn-editar-perfil')
+    ?.addEventListener('click', () => activarEdicionPerfil(true));
+
+document.getElementById('btn-cancelar-perfil')
+    ?.addEventListener('click', cancelarEdicionPerfil);
+//AGREGAR BANDERA PERFIL
+function actualizarBanderaPerfil() {
+    const selector = document.getElementById('perf-pais');
+    if (!selector) return;
+
+    const pais = selector.value.toLowerCase();
+    const opcion = selector.options[selector.selectedIndex];
+
+    document.getElementById('bandera-actual').src =
+        `https://flagcdn.com/w40/${pais}.png`;
+
+    document.getElementById('codigo-actual').textContent =
+        opcion.textContent.split(' ').pop();
+}
+
+function iniciarBanderasPerfil() {
+    const selector = document.getElementById('perf-pais');
+    const boton = document.getElementById('pais-actual');
+    const lista = document.getElementById('lista-paises');
+
+    if (!selector || !boton || !lista) return;
+
+    for (const opcion of selector.options) {
+        const item = document.createElement('button');
+        item.type = 'button';
+
+        const bandera = document.createElement('img');
+        bandera.src = `https://flagcdn.com/w40/${opcion.value.toLowerCase()}.png`;
+        bandera.alt = '';
+
+        item.append(bandera, document.createTextNode(opcion.textContent));
+
+        item.addEventListener('click', () => {
+            selector.value = opcion.value;
+            actualizarBanderaPerfil();
+            lista.hidden = true;
+            boton.setAttribute('aria-expanded', 'false');
+            boton.focus();
+        });
+
+        lista.appendChild(item);
+    }
+
+    boton.addEventListener('click', () => {
+        lista.hidden = !lista.hidden;
+        boton.setAttribute('aria-expanded', String(!lista.hidden));
+    });
+
+    document.addEventListener('click', e => {
+        if (!e.target.closest('.pais-selector')) {
+            lista.hidden = true;
+            boton.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !lista.hidden) {
+            lista.hidden = true;
+            boton.setAttribute('aria-expanded', 'false');
+            boton.focus();
+        }
+    });
+
+    actualizarBanderaPerfil();
+}
+
+document.addEventListener('DOMContentLoaded', iniciarBanderasPerfil);
 // ==========================================================
 // ✉️ ENVIADOR DE CORREO DE RECUPERACIÓN ADAPTADO PARA VERCEL
 // Variables globales de seguridad temporales en memoria

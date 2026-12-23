@@ -77,30 +77,30 @@
             <div class="auth-cart-zone">
                 
                 <!-- Bloque izquierdo de la fila inferior: Hamburguesa + Perfil -->
-<div class="profile-menu-wrapper">
+            <div class="profile-menu-wrapper">
 
-    <!-- PERFIL PARA COMPUTADORA -->
-    <div class="profile-desktop">
-        <button class="profile-button" onclick="toggleProfileMenu(event)">
-            MI PERFIL <span>▾</span>
-        </button>
+                <!-- PERFIL PARA COMPUTADORA -->
+                <div class="profile-desktop">
+                    <button class="profile-button" onclick="toggleProfileMenu(event)">
+                        MI PERFIL <span>▾</span>
+                    </button>
 
-        <div class="profile-dropdown">
-            <a href="#" onclick="event.preventDefault(); abrirModalAuth()">
-                Mi cuenta
-            </a>
-            <a href="#" onclick="event.preventDefault(); mostrarMisPedidos()">
-                Mis pedidos
-            </a>
-        </div>
-    </div>
+                    <div class="profile-dropdown">
+                        <a href="#" onclick="event.preventDefault(); abrirModalAuth()">
+                            Mi cuenta
+                        </a>
+                        <a href="#" onclick="event.preventDefault(); mostrarMisPedidos()">
+                            Mis pedidos
+                        </a>
+                    </div>
+                </div>
 
-    <!-- MENÚ PARA CELULAR -->
-    <button class="menu-hamburger" onclick="document.querySelector('.nav-menu').classList.toggle('active')">
-        ☰
-    </button>
+                <!-- MENÚ PARA CELULAR -->
+                <button class="menu-hamburger" onclick="document.querySelector('.nav-menu').classList.toggle('active')">
+                    ☰
+                </button>
 
-</div>
+            </div>
                 <!-- Bloque derecho de la fila inferior: El Carrito -->
                 <div class="cart-icon" onclick="mostrarSeccion('carrito')">
                    <!-- Icono de Carrito de Compra Sólido / Relleno -->
@@ -134,159 +134,222 @@
                 <li><a href="#" class="scroll-link" onclick="event.preventDefault(); mostrarInfo()">INFORMACION</a></li>
                 
                 <!-- 5. MI PERFIL -->
-<li class="mobile-profile-item">
-    <a href="#" onclick="event.preventDefault(); abrirModalAuth()">MI PERFIL</a>
-</li>
+                <li class="mobile-profile-item">
+                    <a href="#" onclick="event.preventDefault(); abrirModalAuth()">MI PERFIL</a>
+                </li>
 
-<li class="mobile-profile-item">
-    <a href="#" onclick="event.preventDefault(); mostrarMisPedidos()">Mis Pedidos</a>
-</li>
-            </ul>
+                <li class="mobile-profile-item">
+                    <a href="#" onclick="event.preventDefault(); mostrarMisPedidos()">Mis Pedidos</a>
+                </li>
+                            </ul>
 
-        </nav>
-
-
-    </header>
+                        </nav>
 
 
-    <!-- VISTA 1: PÁGINA DE INICIO (PROMOS Y BIENVENIDA) -->
-    <main id="view-inicio" class="main-container">
-        <!-- CARRUSEL DE PROMO -->
-        <section class="carousel-container">
-            <div class="carousel-slide" id="carousel">
-                <img src="fondo1.jpg" alt="Promo Hot Wheels" onerror="this.src='https://unsplash.com'">
-                <img src="fondo.jpg" alt="Promo Figuras" onerror="this.src='https://unsplash.com'">
-            </div>
-            <button class="carousel-btn prev" onclick="cambiarSlide(-1)">❮</button>
-            <button class="carousel-btn next" onclick="cambiarSlide(1)">❯</button>
-        </section>
+                    </header>
 
-        <!-- BANNER DE BIENVENIDA -->
-        <section class="form-section" style="text-align: center; margin-top: 30px;">
-            <h2 style="color: var(--color-cian); margin-bottom: 10px;">¡Bienvenidos a Zen & Zen!</h2>
-            <p style="color: #ccc;">Explorá nuestro menú para descubrir las mejores figuras coleccionables</p>
-            <button class="btn-submit" style="max-width: 250px; margin-top: 20px;" onclick="filtrarCategoria('Todos')">Ver productos</button>
-        </section>
-    </main>
 
-    <!-- VISTA 2: LA SECCIÓN DE COMPRAS (TIENDA Y CATÁLOGO) -->
-    <main id="view-tienda" class="main-container hidden">
-        <!-- BARRA DE BÚSQUEDA -->
-        <section class="search-container" style="margin-top: 0; padding: 0;">
-            <input type="text" id="search-input" placeholder="Buscar en Zen & Zen... (Ej: Dragon ball, Iron Man, )">
-        </section>
+                    <!-- VISTA 1: PÁGINA DE INICIO -->
+                    <main id="view-inicio" class="main-container">
 
-        <!-- FILTROS RÁPIDOS 
-        <section class="categories-container" style="padding: 0; margin: 20px 0;">
-            <button class="cat-btn active" onclick="filtrarCategoria('Todos')">Todos</button>
-            <button class="cat-btn" onclick="filtrarCategoria('Hot Wheels')">Hot Wheels</button>
-            <button class="cat-btn" onclick="filtrarCategoria('Figuras')">Figuras</button>
+                        <!-- CARRUSEL PRINCIPAL -->
+                        <section class="carousel-container">
+                            <div class="carousel-slide" id="carousel">
+                                <img src="banner1.jpg" alt="Promociones Zen & Zen"
+                                     onerror="this.style.display='none'" onclick="event.preventDefault(); filtrarCategoria('Todos')">
+                                <img src="banner2.jpg" alt="Figuras coleccionables"
+                                     onerror="this.style.display='none'" onclick="event.preventDefault(); filtrarCategoria('Todos')">
+                                      <img src="banner3.jpg" alt="Figuras coleccionables"
+                                     onerror="this.style.display='none'">
+                            </div>
 
-        </section>-->
-                <!-- Menú Desplegable Clásico: Ordenar por -->
-        <div class="filter-sort-group" style="margin: 15px 0; display: flex; gap: 10px; align-items: center;">
-         
-            <select id="sort-select" onchange="cambiarOrdenamiento()" style="background: #111; color: #fff; border: 1px solid #333; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 0.9rem;">
-                <option value="predeterminado">Ordenar por: Destacados </option>
-                <option value="precio-menor">Ordenar por: Precio: Menor a Mayor</option>
-                <option value="precio-mayor">Ordenar por: Precio: Mayor a Menor</option>
-                <option value="alfabetico-az">Ordenar por: Nombre: A - Z</option>
-            </select>
-        </div>
-                <!-- Poné esto adentro de #view-tienda, justo ARRIBA de #products-grid -->
-        <div id="tienda-cargando" class="loading-box">
-            <div class="spinner"></div>
-            <p>Cargando vitrina de Zen & Zen...</p>
-        </div>
+                            <button class="carousel-btn prev" onclick="cambiarSlide(-1)">❮</button>
+                            <button class="carousel-btn next" onclick="cambiarSlide(1)">❯</button>
+                            <div class="carousel-indicadores" id="carousel-indicadores"></div>
 
-        <!-- Poné esto adentro de #view-favoritos, justo ARRIBA de #favoritos-grid -->
-        <div id="fav-cargando" class="loading-box" style="display: none;">
-            <div class="spinner"></div>
-            <p>Buscando tus corazones...</p>
-        </div>
+                        </section>
 
-        <!-- GRILLA DE PRODUCTOS -->
-        <section class="products-section">
-            <h2 id="seccion-titulo" style="color: #fff; margin-bottom: 20px;">Artículos en Exhibición</h2>
-            <div class="products-grid" id="products-grid"></div>
-        </section>
-        </main>
-        <main id="view-favoritos" class="main-container hidden">
-        <section class="form-section">
-            <h2 style="color: var(--color-cian); margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
-                <span>Mis Favoritos <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="#000000" class="heart-solid">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                </svg></span>
-                <span id="fav-count" style="font-size: 14px; color: #aaa;">0 artículos</span>
-            </h2>
-            
-            <!-- Mensaje si la lista está vacía -->
-            <div id="fav-vacio" style="display: none; text-align: center; color: #ccc; margin: 30px 0;">
-                <p>Todavía no guardaste ningún artículo favorito.</p>
-            </div>
+                        <!-- BIENVENIDA -->
+                        <section class="inicio-bienvenida">
 
-            <!-- Acá se inyectan las tarjetas con JavaScript -->
-            <div class="products-grid" id="favoritos-grid"></div>
-            
-                <button class="btn-seguir-buscando" onclick="mostrarSeccion('tienda')">
-                    <svg class="icono-flecha" viewBox="0 0 24 24">
-                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
-                    </svg>
-                    Seguir Buscando
-                </button>
-        </section>
-        </main>
-    <!-- VISTA 4: PÁGINA DE ÉXITO AL COMPRAR -->
- <main id="view-exito-compra" class="main-container hidden">
-        <section class="form-section" style="text-align: center; padding: 40px 20px; max-width: 500px; margin: 40px auto;">
-            <div style="font-size: 60px; margin-bottom: 20px; animation: popIcon 0.5s ease;">🎉</div>
-            
-            <h2 style="color: var(--color-cian); margin-bottom: 15px;">¡Gracias por tu compra de coleccionista!</h2>
-            
-            <p style="color: #ccc; line-height: 1.6; margin-bottom: 25px;">
-                Tu orden ha sido procesada con éxito. Ya registramos tus datos y nos estamos comunicando a la brevedad para coordinar el pago y el envío de tus piezas únicas.
-            </p>
+                            <span class="inicio-etiqueta">ZEN & ZEN · COLECCIONISMO</span>
 
-            <!-- Un detalle temático para tus clientes -->
-        <!-- 🎯 REEMPLAZO: Botón de Mis Pedidos Premium con contraste automático -->
-        <button onclick="event.preventDefault(); mostrarMisPedidos()" 
-                style="width: 100%; padding: 12px 20px; background-color: var(--color-cian, #00f0ff) !important; color: #0f111a !important; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-bottom: 25px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 15px rgba(0, 240, 255, 0.2); transition: all 0.2s ease;"
-                onmouseover="this.style.opacity='0.9'; this.style.transform='scale(1.01)'" 
-                onmouseout="this.style.opacity='1'; this.style.transform='scale(1)'">
-            📦 Ver Mis Pedidos
-        </button>
- 
+                            <h1>Encontrá esa figura<br>
+                                que estabas buscando.</h1>
 
-            <button class="btn-submit" style="margin: 0; width: 100%;" onclick="mostrarSeccion('tienda')">
-                Volver a la Tienda 
-            </button>
-        </section>
-    </main>
-        <!-- CARTEL FLOTANTE DE CONFIRMACIÓN WHATSAPP -->
-        <!-- CARTEL FLOTANTE DE CONFIRMACIÓN WHATSAPP -->
-    <div id="modal-confirmar-pedido" class="modal-overlay hidden">
-        <div class="modal-content">
-            <div style="font-size: 40px; margin-bottom: 15px;">💬</div>
-            <h3 style="color: var(--color-cian); margin-bottom: 10px;">¿Cómo querés continuar?</h3>
-            <p style="color: #ccc; font-size: 14px; margin-bottom: 25px; line-height: 1.5;">
-                Estás por comunicarte con Zen & Zen. Elegí si querés enviar la orden de compra definitiva o hacer una consulta general.
-            </p>
-            
-            <div class="modal-actions">
-                <!-- Opción 1: Compra en firme -->
-                <button class="btn-modal btn-confirmar" onclick="procesarWhatsApp('pedido')">
-                    🛒 Hacer Pedido
-                </button>
-                <!-- Opción 2: Solo dudas -->
-                <button class="btn-modal btn-consulta" onclick="procesarWhatsApp('consulta')">
-                    ❓ Solo Consultar
-                </button>
-            </div>
-            
-            <button class="btn-modal-cerrar" onclick="cerrarModalPedido()">Cancelar</button>
-        </div>
-    </div>
-    <!-- VISTA ADMINISTRADOR (AGREGAR PRODUCTOS) -->
+                            <p>
+                                Figuras originales e importadas para quienes disfrutan
+                                coleccionar cada detalle.
+                            </p>
+
+                            <button class="inicio-btn-principal"
+                                    onclick="filtrarCategoria('Todos')">
+                                Explorar productos
+                                <span>→</span>
+                            </button>
+
+                        </section>
+
+                        <!-- COLECCIONES DESTACADAS
+                        <section class="inicio-colecciones">
+
+                            <div class="inicio-seccion-titulo">
+                                <span>DESCUBRÍ ZEN & ZEN</span>
+                                <h2>Explorá nuestras colecciones</h2>
+                                <p>Encontrá tu próxima figura favorita.</p>
+                            </div>
+
+                            <div class="inicio-colecciones-grid">
+
+                                DRAGON BALL 
+                                <article class="inicio-coleccion-card dragon-ball-card">
+                                    <div class="inicio-coleccion-contenido">
+                                        <span class="inicio-coleccion-tag">COLECCIÓN DESTACADA</span>
+                                        <h3>Dragon Ball</h3>
+                                        <p>Personajes, transformaciones y figuras para tu colección.</p>
+
+                                        <button onclick="filtrarSubcategoria('Figuras', 'Dragon Ball')">
+                                            Explorar colección <span>→</span>
+                                        </button>
+                                    </div>
+                                </article>
+
+                               TODAS LAS FIGURAS
+                                <article class="inicio-coleccion-card figuras-card">
+                                    <div class="inicio-coleccion-contenido">
+                                        <span class="inicio-coleccion-tag">NUESTRO CATÁLOGO</span>
+                                        <h3>Figuras</h3>
+                                        <p>Descubrí todas las figuras disponibles en Zen & Zen.</p>
+
+                                        <button onclick="filtrarCategoria('Figuras')">
+                                            Ver todas las figuras <span>→</span>
+                                        </button>
+                                    </div>
+                                </article>
+
+                            </div>
+                        </section> -->
+                    </main>
+
+
+                    <!-- VISTA 2: LA SECCIÓN DE COMPRAS (TIENDA Y CATÁLOGO) -->
+                    <main id="view-tienda" class="main-container hidden">
+                        <!-- BARRA DE BÚSQUEDA -->
+                        <section class="search-container" style="margin-top: 0; padding: 0;">
+                            <input type="text" id="search-input" placeholder="Buscar en Zen & Zen... (Ej: Dragon ball, Iron Man, )">
+                        </section>
+
+                        <!-- FILTROS RÁPIDOS 
+                        <section class="categories-container" style="padding: 0; margin: 20px 0;">
+                            <button class="cat-btn active" onclick="filtrarCategoria('Todos')">Todos</button>
+                            <button class="cat-btn" onclick="filtrarCategoria('Hot Wheels')">Hot Wheels</button>
+                            <button class="cat-btn" onclick="filtrarCategoria('Figuras')">Figuras</button>
+
+                        </section>-->
+                                <!-- Menú Desplegable Clásico: Ordenar por -->
+                        <div class="filter-sort-group" style="margin: 15px 0; display: flex; gap: 10px; align-items: center;">
+                         
+                            <select id="sort-select" onchange="cambiarOrdenamiento()" style="background: #111; color: #fff; border: 1px solid #333; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 0.9rem;">
+                                <option value="predeterminado">Ordenar por: Destacados </option>
+                                <option value="precio-menor">Ordenar por: Precio: Menor a Mayor</option>
+                                <option value="precio-mayor">Ordenar por: Precio: Mayor a Menor</option>
+                                <option value="alfabetico-az">Ordenar por: Nombre: A - Z</option>
+                            </select>
+                        </div>
+                                <!-- Poné esto adentro de #view-tienda, justo ARRIBA de #products-grid -->
+                        <div id="tienda-cargando" class="loading-box">
+                            <div class="spinner"></div>
+                            <p>Cargando vitrina de Zen & Zen...</p>
+                        </div>
+
+                        <!-- Poné esto adentro de #view-favoritos, justo ARRIBA de #favoritos-grid -->
+                        <div id="fav-cargando" class="loading-box" style="display: none;">
+                            <div class="spinner"></div>
+                            <p>Buscando tus corazones...</p>
+                        </div>
+
+                        <!-- GRILLA DE PRODUCTOS -->
+                        <section class="products-section">
+                            <h2 id="seccion-titulo" style="color: #fff; margin-bottom: 20px;">Artículos en Exhibición</h2>
+                            <div class="products-grid" id="products-grid"></div>
+                        </section>
+                        </main>
+                        <main id="view-favoritos" class="main-container hidden">
+                        <section class="form-section">
+                            <h2 style="color: var(--color-cian); margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                                <span>Mis Favoritos <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="#000000" class="heart-solid">
+                                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                </svg></span>
+                                <span id="fav-count" style="font-size: 14px; color: #aaa;">0 artículos</span>
+                            </h2>
+                            
+                            <!-- Mensaje si la lista está vacía -->
+                            <div id="fav-vacio" style="display: none; text-align: center; color: #ccc; margin: 30px 0;">
+                                <p>Todavía no guardaste ningún artículo favorito.</p>
+                            </div>
+
+                            <!-- Acá se inyectan las tarjetas con JavaScript -->
+                            <div class="products-grid" id="favoritos-grid"></div>
+                            
+                                <button class="btn-seguir-buscando" onclick="mostrarSeccion('tienda')">
+                                    <svg class="icono-flecha" viewBox="0 0 24 24">
+                                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                                    </svg>
+                                    Seguir Buscando
+                                </button>
+                        </section>
+                        </main>
+                    <!-- VISTA 4: PÁGINA DE ÉXITO AL COMPRAR -->
+                 <main id="view-exito-compra" class="main-container hidden">
+                        <section class="form-section" style="text-align: center; padding: 40px 20px; max-width: 500px; margin: 40px auto;">
+                            <div style="font-size: 60px; margin-bottom: 20px; animation: popIcon 0.5s ease;">🎉</div>
+                            
+                            <h2 style="color: var(--color-cian); margin-bottom: 15px;">¡Gracias por tu compra de coleccionista!</h2>
+                            
+                            <p style="color: #ccc; line-height: 1.6; margin-bottom: 25px;">
+                                Tu orden ha sido procesada con éxito. Ya registramos tus datos y nos estamos comunicando a la brevedad para coordinar el pago y el envío de tus piezas únicas.
+                            </p>
+
+                            <!-- Un detalle temático para tus clientes -->
+                        <!-- 🎯 REEMPLAZO: Botón de Mis Pedidos Premium con contraste automático -->
+                        <button onclick="event.preventDefault(); mostrarMisPedidos()" 
+                                style="width: 100%; padding: 12px 20px; background-color: var(--color-cian, #00f0ff) !important; color: #0f111a !important; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-bottom: 25px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 15px rgba(0, 240, 255, 0.2); transition: all 0.2s ease;"
+                                onmouseover="this.style.opacity='0.9'; this.style.transform='scale(1.01)'" 
+                                onmouseout="this.style.opacity='1'; this.style.transform='scale(1)'">
+                            📦 Ver Mis Pedidos
+                        </button>
+                 
+
+                            <button class="btn-submit" style="margin: 0; width: 100%;" onclick="mostrarSeccion('tienda')">
+                                Volver a la Tienda 
+                            </button>
+                        </section>
+                    </main>
+                        <!-- CARTEL FLOTANTE DE CONFIRMACIÓN WHATSAPP -->
+                        <!-- CARTEL FLOTANTE DE CONFIRMACIÓN WHATSAPP -->
+                    <div id="modal-confirmar-pedido" class="modal-overlay hidden">
+                        <div class="modal-content">
+                            <div style="font-size: 40px; margin-bottom: 15px;">💬</div>
+                            <h3 style="color: var(--color-cian); margin-bottom: 10px;">¿Cómo querés continuar?</h3>
+                            <p style="color: #ccc; font-size: 14px; margin-bottom: 25px; line-height: 1.5;">
+                                Estás por comunicarte con Zen & Zen. Elegí si querés enviar la orden de compra definitiva o hacer una consulta general.
+                            </p>
+                            
+                            <div class="modal-actions">
+                                <!-- Opción 1: Compra en firme -->
+                                <button class="btn-modal btn-confirmar" onclick="procesarWhatsApp('pedido')">
+                                    🛒 Hacer Pedido
+                                </button>
+                                <!-- Opción 2: Solo dudas -->
+                                <button class="btn-modal btn-consulta" onclick="procesarWhatsApp('consulta')">
+                                    ❓ Solo Consultar
+                                </button>
+                            </div>
+                            
+                            <button class="btn-modal-cerrar" onclick="cerrarModalPedido()">Cancelar</button>
+                        </div>
+                    </div>
+                    <!-- VISTA ADMINISTRADOR (AGREGAR PRODUCTOS) -->
 <main id="view-vender" class="main-container hidden">
     <section class="form-section">
         <h2>Panel de Administrador - Añadir al Catálogo</h2>
@@ -368,51 +431,183 @@
 <main id="view-perfil" class="main-container hidden">
         <section class="form-section">
             <h2>Mi Perfil de Coleccionista</h2>
-            <div style="margin-bottom: 25px; padding: 15px; background: #0b0e14; border-radius: 6px; border: 1px solid var(--color-violeta);">
-                <p><strong>Correo Electrónico:</strong> <span id="perf-email-display">-</span></p>
+
+            <div class="perfil-cabecera">
+                <div id="perf-avatar" class="perfil-avatar" aria-hidden="true">Z</div>
+                <div class="perfil-identidad">
+                    <strong id="perf-nombre-display">Mi cuenta</strong>
+                    <span id="perf-email-display">-</span>
+                </div>
             </div>
             <form id="perfil-form">
-                <div class="form-group">
-                    <label>Nombre Completo:</label>
-                    <input type="text" id="perf-nombre" placeholder="Ej. Juan Pérez">
+                <div class="perfil-tarjeta">
+                    <h3 class="perfil-tarjeta-titulo">👤 Datos de contacto</h3>
+
+                    <div class="form-group">
+                        <label for="perf-nombre">Nombre completo</label>
+                        <input type="text" id="perf-nombre"
+                               placeholder="Ej. Juan Pérez">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="perf-telefono">Teléfono de contacto (WhatsApp)</label>
+
+                        <div class="perfil-telefono-container">
+                            <div class="pais-selector">
+                                <select id="perf-pais" hidden>
+                                    <option value="AR">Argentina +54</option>
+                                    <option value="UY">Uruguay +598</option>
+                                    <option value="CL">Chile +56</option>
+                                    <option value="BR">Brasil +55</option>
+                                    <option value="PY">Paraguay +595</option>
+                                    <option value="BO">Bolivia +591</option>
+                                    <option value="PE">Perú +51</option>
+                                    <option value="CO">Colombia +57</option>
+                                    <option value="MX">México +52</option>
+                                    <option value="ES">España +34</option>
+                                    <option value="US">Estados Unidos +1</option>
+                                </select>
+
+                                <button type="button" id="pais-actual"
+                                        aria-label="Seleccionar país del teléfono"
+                                        aria-expanded="false"
+                                        aria-controls="lista-paises">
+                                    <img id="bandera-actual"
+                                         src="https://flagcdn.com/w40/ar.png"
+                                         alt="">
+                                    <span id="codigo-actual">+54</span>
+                                    <span>▾</span>
+                                </button>
+
+                                <div id="lista-paises" hidden></div>
+                            </div>
+
+                            <input type="tel" id="perf-telefono"
+                                   placeholder="Ej. 11 1234 5678"
+                                   autocomplete="tel-national">
+                        </div>
+
+                        <small class="perfil-telefono-ayuda">
+                            Para celulares argentinos, ingresá el código de área
+                            y el número, sin el 0 ni el 15.
+                        </small>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>Teléfono de Contacto:</label>
-                    <input type="tel" id="perf-telefono" placeholder="Ej. +54 9 11 1234-5678">
+
+                <div class="perfil-tarjeta">
+                    <h3 class="perfil-tarjeta-titulo">📦 Dirección de envío</h3>
+            
+
+
+                    <div class="form-group">
+                        <label for="perf-calle">Calle</label>
+                        <input type="text" id="perf-calle"
+                               placeholder="Ej. Av. Santa Fe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="perf-numero">Número</label>
+                        <input type="text" id="perf-numero"
+                               placeholder="Ej. 1234">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="perf-piso-depto">Piso / Departamento (opcional)</label>
+                        <input type="text" id="perf-piso-depto"
+                               placeholder="Ej. 2° B">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="perf-localidad">Localidad</label>
+                        <input type="text" id="perf-localidad"
+                               placeholder="Ej. San Isidro">
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="perf-provincia">Provincia</label>
+                        <select id="perf-provincia">
+                            <option value="">Seleccioná tu provincia</option>
+                            <option value="Buenos Aires">Buenos Aires</option>
+                            <option value="Catamarca">Catamarca</option>
+                            <option value="Chaco">Chaco</option>
+                            <option value="Chubut">Chubut</option>
+                            <option value="Ciudad Autónoma de Buenos Aires">Ciudad Autónoma de Buenos Aires</option>
+                            <option value="Córdoba">Córdoba</option>
+                            <option value="Corrientes">Corrientes</option>
+                            <option value="Entre Ríos">Entre Ríos</option>
+                            <option value="Formosa">Formosa</option>
+                            <option value="Jujuy">Jujuy</option>
+                            <option value="La Pampa">La Pampa</option>
+                            <option value="La Rioja">La Rioja</option>
+                            <option value="Mendoza">Mendoza</option>
+                            <option value="Misiones">Misiones</option>
+                            <option value="Neuquén">Neuquén</option>
+                            <option value="Río Negro">Río Negro</option>
+                            <option value="Salta">Salta</option>
+                            <option value="San Juan">San Juan</option>
+                            <option value="San Luis">San Luis</option>
+                            <option value="Santa Cruz">Santa Cruz</option>
+                            <option value="Santa Fe">Santa Fe</option>
+                            <option value="Santiago del Estero">Santiago del Estero</option>
+                            <option value="Tierra del Fuego">Tierra del Fuego</option>
+                            <option value="Tucumán">Tucumán</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="perf-cp">Código postal</label>
+                        <input type="text" id="perf-cp"
+                               placeholder="Ej. 1642">
+                    </div>
+
                 </div>
-                <div class="form-group">
-                    <label>Dirección de Envío:</label>
-                    <input type="text" id="perf-direccion" placeholder="Calle, Número, Piso, Localidad, Provincia">
-                </div>
-                <div class="form-group">
-                    <label>Código Postal:</label>
-                    <input type="text" id="perf-cp" placeholder="Ej. 1619">
-                </div>
+
                 <div class="profile-actions-container">
-                    <!-- 1. Guardar Datos (Principal - Violeta) -->
-                    <button type="submit" class="btn-profile btn-guardar">
-                        Guardar Datos de Envío
-                    </button>
-                    
-                    <!-- 2. Volver a la Tienda (Secundario - Borde Cian) -->
-                <button class="btn-seguir-buscando" onclick="mostrarSeccion('tienda')">
-                    <svg class="icono-flecha" viewBox="0 0 24 24">
-                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
-                    </svg>
-                    Seguir Buscando
-                </button>
-                    
-                    <!-- 3. Cerrar Sesión (Alerta - Rojo Destructivo) -->
-                    <button type="button" class="btn-profile btn-logout" onclick="logout()">
-                       <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logout-icon">
-                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                      <polyline points="16 17 21 12 16 7"/>
-                      <line x1="21" y1="12" x2="9" y2="12"/>
-                    </svg> Cerrar Sesión
-                    </button>
+
+                    <div class="perfil-acciones-edicion">
+                        <button type="button" id="btn-editar-perfil"
+                                class="btn-profile btn-editar"
+                                onclick="activarEdicionPerfil(true)">
+                            ✏️ Editar perfil
+                        </button>
+
+                        <button type="submit" id="btn-guardar-perfil"
+                                class="btn-profile btn-guardar" hidden>
+                            ✓ Guardar cambios
+                        </button>
+
+                        <button type="button" id="btn-cancelar-perfil"
+                                class="btn-profile btn-cancelar"
+                                onclick="cancelarEdicionPerfil()" hidden>
+                            Cancelar
+                        </button>
+                    </div>
+
+                    <div class="perfil-acciones-secundarias">
+                        <button type="button" class="btn-profile btn-seguir"
+                                onclick="mostrarSeccion('tienda')">
+                            <svg class="icono-flecha" viewBox="0 0 24 24">
+                                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                            </svg>
+                            Seguir buscando
+                        </button>
+
+                        <button type="button" class="btn-profile btn-logout"
+                                onclick="logout()">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="19" height="19" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                <polyline points="16 17 21 12 16 7"/>
+                                <line x1="21" y1="12" x2="9" y2="12"/>
+                            </svg>
+                            Cerrar sesión
+                        </button>
+                    </div>
+
                 </div>
-
-
             </form>
         </section>
 </main>
@@ -506,31 +701,31 @@
                         </select>
 
 
-<div id="correo-modalidad-container" style="display: none; margin-top: 12px;">
-    <label for="correo-modalidad" style="display: block; margin-bottom: 8px; font-weight: 600;">
-        ¿Cómo querés recibir tu pedido?
-    </label>
+        <div id="correo-modalidad-container" style="display: none; margin-top: 12px;">
+            <label for="correo-modalidad" style="display: block; margin-bottom: 8px; font-weight: 600;">
+                ¿Cómo querés recibir tu pedido?
+            </label>
 
-    <select id="correo-modalidad" style="width: 100%; padding: 12px; border: 2px solid #cbd5e1; background: #ffffff; color: #1e293b; border-radius: 8px; font-size: 14px;">
-        <option value="domicilio">🏠 Envío a domicilio</option>
-        <option value="sucursal">📍 Retiro en sucursal</option>
-    </select>
+            <select id="correo-modalidad" style="width: 100%; padding: 12px; border: 2px solid #cbd5e1; background: #ffffff; color: #1e293b; border-radius: 8px; font-size: 14px;">
+                <option value="domicilio">🏠 Envío a domicilio</option>
+                <option value="sucursal">📍 Retiro en sucursal</option>
+            </select>
 
-    <!-- Selector de sucursal -->
-    <div id="correo-sucursal-container" style="display: none; margin-top: 15px;">
-        <label for="correo-sucursal" style="display: block; margin-bottom: 8px; font-weight: 600;">
-            Elegí la sucursal donde querés retirar tu pedido
-        </label>
+            <!-- Selector de sucursal -->
+            <div id="correo-sucursal-container" style="display: none; margin-top: 15px;">
+                <label for="correo-sucursal" style="display: block; margin-bottom: 8px; font-weight: 600;">
+                    Elegí la sucursal donde querés retirar tu pedido
+                </label>
 
-        <select id="correo-sucursal" style="width: 100%; padding: 12px; border: 2px solid #cbd5e1; background: #ffffff; color: #1e293b; border-radius: 8px; font-size: 14px;">
-            <option value="">Esperando conexión con Correo Argentino...</option>
-        </select>
+                <select id="correo-sucursal" style="width: 100%; padding: 12px; border: 2px solid #cbd5e1; background: #ffffff; color: #1e293b; border-radius: 8px; font-size: 14px;">
+                    <option value="">Esperando conexión con Correo Argentino...</option>
+                </select>
 
-        <p style="font-size: 12px; color: #64748b; margin-top: 7px;">
-            Las sucursales disponibles se cargarán según tu código postal.
-        </p>
-    </div>
-</div>
+                <p style="font-size: 12px; color: #64748b; margin-top: 7px;">
+                    Las sucursales disponibles se cargarán según tu código postal.
+                </p>
+            </div>
+        </div>
 
                         <div class="select-chevron-container" style="position: absolute; top: 50%; right: 14px; transform: translateY(-50%); pointer-events: none; display: flex; align-items: center;">
                             <svg class="select-arrow-vector" xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#444444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin='round'>

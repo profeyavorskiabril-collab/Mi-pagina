@@ -4877,3 +4877,662 @@ body:not(.light-mode) #detail-price .detail-discount-badge {
     background: rgba(0, 206, 209, 0.09);
     transform: translateY(-2px);
 }
+/* telefono*/
+.perfil-telefono-container {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.perfil-telefono-container #perf-pais {
+    width: 105px;
+    flex-shrink: 0;
+    padding: 10px 8px;
+    border: 1px solid #66518c;
+    border-radius: 8px;
+    background: #0b0e14;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.perfil-telefono-container #perf-telefono {
+    flex: 1;
+    min-width: 0;
+}
+
+.perfil-telefono-ayuda {
+    display: block;
+    margin-top: 6px;
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.4;
+}
+.pais-selector {
+    position: relative;
+    flex-shrink: 0;
+}
+
+#pais-actual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 100%;
+    padding: 10px;
+    border: 1px solid #66518c;
+    border-radius: 8px;
+    background: #0b0e14;
+    color: #fff;
+    cursor: pointer;
+}
+
+.pais-selector img {
+    width: 24px;
+    height: 16px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+#lista-paises {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    min-width: 210px;
+    max-height: 230px;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 5px;
+    border: 1px solid #66518c;
+    border-radius: 10px;
+    background: #15121e;
+    box-shadow: 0 8px 24px #0006;
+}
+
+#lista-paises button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+}
+
+#lista-paises button:hover {
+    background: #302440;
+}
+
+#lista-paises[hidden] {
+    display: none;
+}
+
+
+/*PERFIL COLeCCIONISTA DISEÑO*/
+.perfil-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 16px 0 24px;
+    padding: 20px;
+    background: linear-gradient(120deg, #211a30, #0b0e14);
+    border: 1px solid #66518c;
+    border-radius: 16px;
+}
+
+.perfil-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #302440;
+    border: 2px solid #a78bfa;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.perfil-identidad {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#perf-nombre-display {
+    color: #fff;
+    font-size: 19px;
+}
+
+#perf-email-display {
+    color: #c4b5dc;
+    font-size: 14px;
+}
+
+/* ESPACIADO DE TARJETAS DEL PERFIL */
+#view-perfil .perfil-tarjeta {
+    margin-bottom: px;
+}
+/* =================================
+   PERFIL - CAMPOS Y DISTRIBUCIÓN
+================================= */
+
+#view-perfil .perfil-tarjeta {
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+#view-perfil .form-group {
+    margin-bottom: 18px;
+}
+
+#view-perfil .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #c4b5dc;
+}
+
+#view-perfil .form-group input,
+#view-perfil .form-group select {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid #3a3448;
+    border-radius: 8px;
+    background: #0b0e14;
+    color: #fff;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#view-perfil .form-group input:focus,
+#view-perfil .form-group select:focus {
+    outline: none;
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.12);
+}
+
+#view-perfil .form-group input:disabled,
+#view-perfil .form-group select:disabled {
+    opacity: 0.85;
+    cursor: default;
+}
+/* =================================
+   PERFIL - BARRA DE ACCIONES
+================================= */
+
+#view-perfil .profile-actions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+#view-perfil .perfil-acciones-edicion {
+    display: flex;
+    gap: 12px;
+}
+
+#view-perfil .perfil-acciones-secundarias {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid #292333;
+}
+
+#view-perfil .btn-profile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 11px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#view-perfil .btn-editar {
+    width: 100%;
+    background: linear-gradient(135deg, #7653b5, #53358c);
+    color: white;
+    border: 1px solid #9672d4;
+}
+
+#view-perfil .btn-guardar {
+    flex: 1;
+    background: #193d2b;
+    color: #a5ffa8;
+    border: 1px solid #7cff83;
+}
+
+#view-perfil .btn-cancelar {
+    background: #17151d;
+    color: #c4b5dc;
+    border: 1px solid #494052;
+}
+
+#view-perfil .btn-seguir {
+    background: #17151d;
+    color: #d8c9ef;
+    border: 1px solid #494052;
+}
+
+#view-perfil .btn-logout {
+    background: transparent;
+    color: #e58b8b;
+    border: 1px solid #633b42;
+}
+
+#view-perfil .btn-profile:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+#view-perfil .btn-profile:active {
+    transform: translateY(0);
+}
+
+#view-perfil .btn-profile svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 500px) {
+    #view-perfil .perfil-acciones-edicion {
+        flex-wrap: wrap;
+    }
+
+    #view-perfil .perfil-acciones-secundarias {
+        flex-direction: column;
+    }
+
+    #view-perfil .perfil-acciones-secundarias .btn-profile {
+        width: 100%;
+    }
+}
+@media (max-width: 500px) {
+
+    #view-perfil .perfil-acciones-edicion,
+    #view-perfil .perfil-acciones-secundarias {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 9px;
+    }
+
+    #view-perfil .perfil-acciones-edicion .btn-profile,
+    #view-perfil .perfil-acciones-secundarias .btn-profile {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        flex: none;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    #view-perfil .perfil-acciones-secundarias {
+        padding-top: 12px;
+    }
+
+    #view-perfil .btn-profile svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+/*INICIO NUEVO*/
+/* =====================================
+   ZEN & ZEN - NUEVA PÁGINA DE INICIO
+===================================== */
+
+#view-inicio .carousel-container {
+    max-width: 1200px;
+    height: 390px;
+    margin: 25px auto 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #49345f;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+}
+
+#view-inicio .carousel-slide img {
+    object-fit: cover;
+}
+
+#view-inicio .carousel-btn {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(12, 10, 20, 0.8);
+    color: #c4a5ff;
+    border: 1px solid #7957a8;
+    transition: all 0.2s ease;
+}
+
+#view-inicio .carousel-btn:hover {
+    background: #7653b5;
+    color: white;
+}
+
+/* BIENVENIDA */
+
+#view-inicio .inicio-bienvenida {
+    max-width: 900px;
+    margin: 45px auto 55px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+#view-inicio .inicio-etiqueta {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #a78bfa;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+#view-inicio .inicio-bienvenida h1 {
+    margin: 0 0 18px;
+    color: #ffffff;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+#view-inicio .inicio-bienvenida p {
+    max-width: 600px;
+    margin: 0 auto 28px;
+    color: #b9b3c5;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+#view-inicio .inicio-btn-principal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 14px 26px;
+    border: 1px solid #a78bfa;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #7653b5, #51337f);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#view-inicio .inicio-btn-principal span {
+    font-size: 19px;
+}
+
+#view-inicio .inicio-btn-principal:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 22px rgba(167, 139, 250, 0.3);
+}
+
+/* MÓVILES */
+
+@media (max-width: 600px) {
+
+    #view-inicio .carousel-container {
+        height: 210px !important;
+        margin: 15px 10px !important;
+        border-radius: 12px;
+    }
+
+    #view-inicio .inicio-bienvenida {
+        margin: 25px auto 35px;
+        padding: 20px 14px;
+    }
+
+    #view-inicio .inicio-etiqueta {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    #view-inicio .inicio-bienvenida p {
+        font-size: 14px;
+    }
+
+    #view-inicio .inicio-btn-principal {
+        padding: 12px 22px;
+    }
+}
+/* =====================================
+   ZEN & ZEN - COLECCIONES DESTACADAS
+===================================== */
+
+#view-inicio .inicio-colecciones {
+    max-width: 1200px;
+    margin: 55px auto;
+    padding: 0 15px;
+}
+
+#view-inicio .inicio-seccion-titulo {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+#view-inicio .inicio-seccion-titulo > span {
+    color: #a78bfa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+#view-inicio .inicio-seccion-titulo h2 {
+    color: #fff;
+    font-size: clamp(24px, 4vw, 32px);
+    margin: 12px 0 8px;
+}
+
+#view-inicio .inicio-seccion-titulo p {
+    color: #aaa2b7;
+    font-size: 14px;
+}
+
+#view-inicio .inicio-colecciones-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#view-inicio .inicio-coleccion-card {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 300px;
+    padding: 28px;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 1px solid #49345f;
+    background-color: #171321;
+    background-size: cover;
+    background-position: center;
+    isolation: isolate;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+#view-inicio .inicio-coleccion-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        0deg,
+        rgba(8, 7, 13, 0.97) 0%,
+        rgba(8, 7, 13, 0.72) 48%,
+        rgba(8, 7, 13, 0.12) 100%
+    );
+}
+
+#view-inicio .inicio-coleccion-card:hover {
+    transform: translateY(-5px);
+    border-color: #a78bfa;
+}
+
+#view-inicio .dragon-ball-card {
+    background-image: url("dragonball-banner.jpg");
+}
+
+#view-inicio .figuras-card {
+    background-image: url("figuras-banner.jpg");
+}
+
+#view-inicio .inicio-coleccion-contenido {
+    width: 100%;
+}
+
+#view-inicio .inicio-coleccion-tag {
+    color: #c4a5ff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+#view-inicio .inicio-coleccion-contenido h3 {
+    color: white;
+    font-size: 29px;
+    margin: 10px 0;
+}
+
+#view-inicio .inicio-coleccion-contenido p {
+    color: #ded8e8;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 350px;
+    margin-bottom: 20px;
+}
+
+#view-inicio .inicio-coleccion-contenido button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 17px;
+    border-radius: 7px;
+    border: 1px solid #a78bfa;
+    background: rgba(93, 61, 143, 0.85);
+    color: white;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#view-inicio .inicio-coleccion-contenido button:hover {
+    background: #7653b5;
+}
+
+@media (max-width: 650px) {
+    #view-inicio .inicio-colecciones {
+        margin: 35px auto;
+        padding: 0 10px;
+    }
+
+    #view-inicio .inicio-colecciones-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    #view-inicio .inicio-coleccion-card {
+        min-height: 240px;
+        padding: 22px;
+    }
+
+    #view-inicio .inicio-coleccion-contenido h3 {
+        font-size: 25px;
+    }
+
+    /*CARRUCEL*/
+    /* =====================================
+   INDICADORES DEL CARRUSEL
+===================================== */
+
+#view-inicio .carousel-indicadores {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    z-index: 20;
+}
+
+#view-inicio .carousel-indicador {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 1px solid #c4a5ff;
+    border-radius: 20px;
+    background: rgba(20, 15, 30, 0.8);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#view-inicio .carousel-indicador.activo {
+    width: 28px;
+    background: #a78bfa;
+    border-color: #a78bfa;
+    box-shadow: 0 0 12px rgba(167, 139, 250, 0.6);
+}
+
+#view-inicio .carousel-indicador:hover {
+    background: #c4a5ff;
+    transform: scale(1.1);
+}
+#view-inicio .carousel-slide {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+#view-inicio .carousel-slide img {
+    flex-shrink: 0;
+    height: 100%;
+    object-fit: cover;
+}
+/* ALTURA DEL CARRUSEL EN PANTALLAS GRANDES */
+
+@media (min-width: 601px) {
+    #view-inicio .carousel-container {
+        height: 450px !important;
+    }
+}
+
+/* TABLETS */
+@media (min-width: 601px) and (max-width: 1000px) {
+    #view-inicio .carousel-container {
+        height: 340px !important;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+    #view-inicio .carousel-container {
+        height: 210px !important;
+    }
+}
